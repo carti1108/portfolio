@@ -1111,9 +1111,17 @@
   .grep-scroll-actor.is-digging {
     animation: gt-dig-wiggle 0.18s steps(2) infinite;
   }
+  .grep-scroll-actor.is-party {
+    animation: gt-party-bounce 0.4s steps(2) infinite;
+  }
   @keyframes gt-dig-wiggle {
     0% { transform: translateX(-50%) translateY(0); }
     50% { transform: translateX(-50%) translateY(-2px); }
+    100% { transform: translateX(-50%) translateY(0); }
+  }
+  @keyframes gt-party-bounce {
+    0% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-3px); }
     100% { transform: translateX(-50%) translateY(0); }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1814,10 +1822,29 @@
   }
 
   // Grep Pixel Mole Launch Screen & Scroll Burrow (Grep.Burrow)
-  const MOLE_PAL = { M: '#4a4460', R: '#6a4228', h: '#f5c9a3', m: '#6c6585', o: '#16120f', q: '#99a2ad', r: '#8a5a3a', s: '#f2a0a8', w: '#fbfbf8', y: '#f2c86b' };
+  const MOLE_PAL = { M: '#4a4460', R: '#6a4228', b: '#86c8ff', c: '#e86a58', g: '#7fe0a3', h: '#f5c9a3', m: '#6c6585', o: '#16120f', q: '#99a2ad', r: '#8a5a3a', s: '#f2a0a8', w: '#fbfbf8', y: '#f2c86b' };
   const MOLE_FRAMES = {
     up: ['................','................','................','................','.....oooooo.....','....ommmmmmo....','...ommmmmmmmo...','...omommmmomo...','..ommomssmommo..','..ommmssssmmmo..','..ohhmmmmmmhho..','.ohhhmmMMmmhhho.','.ommmmMMMMmmmmo.','..ommmmmmmmmmo..','..ommmmmmmmmmo..','...oooooooooo...'],
-    catch: ['................','................','................','.oo..........oo.','ohho.oooooo.ohho','ohhoommmmmmoohho','.ohommmmmmmmoho.','..ohmommmmomho..','..ommomssmommo..','..ommmssssmmmo..','..ommmmmmmmmmo..','..ommmmMMmmmmo..','..ommmMMMMmmmo..','..ommmmmmmmmmo..','..ommmmmmmmmmo..','...oooooooooo...']
+    catch: ['................','................','................','.oo..........oo.','ohho.oooooo.ohho','ohhoommmmmmoohho','.ohommmmmmmmoho.','..ohmommmmomho..','..ommomssmommo..','..ommmssssmmmo..','..ommmmmmmmmmo..','..ommmmMMmmmmo..','..ommmMMMMmmmo..','..ommmmmmmmmmo..','..ommmmmmmmmmo..','...oooooooooo...'],
+    party: [
+      '.c...b....y....g...c..',
+      '...g...c.....b...y....',
+      '.y...................b',
+      '......................',
+      '.b..oo..........oo...g',
+      '...ohho.oooooo.ohho...',
+      '..cohhoommmmmmoohhoy..',
+      '....ohommmmmmmmoho....',
+      '.....ohmommmmomho.....',
+      '.....ommomssmommo.....',
+      '.....ommmssssmmmo.....',
+      '.....ommmmmmmmmmo.....',
+      '.....ommmmMMmmmmo.....',
+      '.....ommmMMMMmmmo.....',
+      '.....ommmmmmmmmmo.....',
+      '.....ommmmmmmmmmo.....',
+      '......oooooooooo......'
+    ]
   };
   const MOLE_MOUND = ['......rrrr......','....rrRrrrrr....','..rrrrrrrRrrrr..','.rRrrrrrrrrrrRr.'];
   const MOLE_BANG = ['.ooo.','.oyo.','.oyo.','.oyo.','.ooo.','.oyo.','.ooo.'];
@@ -1896,9 +1923,8 @@
   // Scroll-driven Mole inside #view-grep
   const grepScrollActor = document.getElementById('grep-scroll-actor');
   const MOLE_SVG_UP_SM = renderPixelSvg(MOLE_FRAMES.up, 2.5);
-  const MOLE_SVG_CATCH_SM = renderPixelSvg(MOLE_FRAMES.catch, 2.5);
+  const MOLE_SVG_PARTY_SM = renderPixelSvg(MOLE_FRAMES.party, 2.5);
   const MOLE_SVG_MOUND_SM = renderPixelSvg(MOLE_MOUND, 2.5);
-  const MOLE_SVG_BANG_SM = renderPixelSvg(MOLE_BANG, 2);
   let grepScrollStopTimer = null;
   let grepScrollPose = '';
 
@@ -1906,10 +1932,11 @@
     if (!grepScrollActor || grepScrollPose === pose) return;
     grepScrollPose = pose;
     grepScrollActor.classList.toggle('is-digging', pose === 'dig');
+    grepScrollActor.classList.toggle('is-party', pose === 'end');
     if (pose === 'dig') {
       grepScrollActor.innerHTML = MOLE_SVG_MOUND_SM;
     } else if (pose === 'end') {
-      grepScrollActor.innerHTML = MOLE_SVG_BANG_SM + MOLE_SVG_CATCH_SM;
+      grepScrollActor.innerHTML = MOLE_SVG_PARTY_SM;
     } else {
       grepScrollActor.innerHTML = MOLE_SVG_UP_SM;
     }

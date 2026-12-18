@@ -14,6 +14,9 @@
     --line: #D4D4D4;
     --muted: #666666;
     --ink: #000000;
+    --accent: #C0B0A0;
+    --accent-soft: rgba(192, 176, 160, 0.22);
+    --accent-hover: rgba(192, 176, 160, 0.28);
     --max: 1360px;
     --read-max: 960px;
     --gut: clamp(24px, 5vw, 72px);
@@ -24,38 +27,6 @@
     --code: 'JetBrains Mono', ui-monospace, monospace;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
-
-  /* Strict 5-color Dark Mode (#000000 · #666666 · #D4D4D4 · #F5F5F5 · #FFFFFF) */
-  html.dark {
-    --bg: #000000;
-    --surface: #000000;
-    --line: #666666;
-    --muted: #D4D4D4;
-    --ink: #FFFFFF;
-  }
-
-  html.dark .nav { background: #000000; }
-  html.dark .bottom-dock { background: #000000; border-top-color: #666666; }
-  html.dark .pill-btn:hover { background: #FFFFFF; color: #000000; }
-  html.dark .artboard { background: #000000; color: #FFFFFF; border-color: #666666; }
-  html.dark .artboard.media-board { background: #000000; }
-  html.dark .ribs-node { background: #000000; border-color: #666666; color: #FFFFFF; }
-  html.dark .ribs-node:hover { border-color: #FFFFFF; }
-  html.dark .ribs-node.selected { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
-  html.dark .artboard-readout { border-top-color: #666666; }
-  html.dark .artboard-readout strong { color: #FFFFFF; }
-  html.dark .artboard-readout span { color: #F5F5F5; }
-  html.dark .km-big-status { color: #FFFFFF; }
-  html.dark .km-spec-grid { border-top-color: #666666; }
-  html.dark .km-spec-k { color: #D4D4D4; }
-  html.dark .km-spec-v { color: #FFFFFF; }
-  html.dark .km-pill { background: #000000; border-color: #666666; color: #D4D4D4; }
-  html.dark .km-pill:hover { border-color: #FFFFFF; color: #FFFFFF; }
-  html.dark .km-pill.active { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
-  html.dark .rb-col { background: #000000; border-color: #666666; color: #FFFFFF; }
-  html.dark .rb-col.is-step { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
-  html.dark .tradeoff { background: #000000; border: 1px solid #666666; border-left: 3px solid #FFFFFF; }
-  html.dark .flow-block { background: #000000; border: 1px solid #666666; }
 
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -98,9 +69,9 @@
     position: fixed;
     top: 0;
     left: 0;
-    height: 2px;
+    height: 3px;
     width: 100%;
-    background: var(--ink);
+    background: var(--accent);
     transform-origin: left;
     transform: scaleX(0);
     z-index: 70;
@@ -153,29 +124,20 @@
   .nav-links button.is-current { color: var(--ink); font-weight: 600; }
   .nav-links a:hover, .nav-links button:hover { color: var(--ink); }
 
-  .theme-btn {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    padding: 5px 12px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--ink);
-    transition: border-color 0.2s ease;
-  }
-  .theme-btn:hover { border-color: var(--ink); }
-
   .label {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--ink);
   }
-  .label::before { content: ''; width: 28px; height: 1px; background: var(--line); }
+  .label::before { content: ''; width: 14px; height: 2px; background: var(--accent); }
 
   .view { display: none; }
   .view.active { display: block; }
@@ -242,7 +204,7 @@
   .rail-btn::after { content: ''; width: 12px; height: 1px; background: currentColor; transition: width 0.25s var(--ease); }
   .rail-btn:hover { opacity: 0.9; color: var(--ink); }
   .rail-btn.active { opacity: 1; color: var(--ink); font-weight: 600; }
-  .rail-btn.active::after { width: 26px; height: 2px; background: var(--ink); }
+  .rail-btn.active::after { width: 28px; height: 3px; background: var(--accent); }
 
   /* ===== SLIDE 01: PURE WHITESPACE HERO (NO DOCK, MAXIMUM BREATHING ROOM) ===== */
   .hero-shell {
@@ -332,14 +294,32 @@
   }
 
   .hero-scroll-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.1em;
-    padding-bottom: 5px;
-    border-bottom: 1px solid var(--ink);
+    line-height: 1;
+    padding: 9px 14px;
+    margin-left: -14px;
+    border-radius: 999px;
+    background: transparent;
     white-space: nowrap;
+    transition: background 0.2s var(--ease);
   }
-  .hero-scroll-btn:hover { opacity: 0.55; }
+  .hero-scroll-btn::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: calc(14px + 0.1em);
+    bottom: 2px;
+    height: 2px;
+    background: var(--accent);
+    transition: opacity 0.2s ease;
+  }
+  .hero-scroll-btn:hover { background: var(--accent-hover); }
+  .hero-scroll-btn:hover::after { opacity: 0; }
 
   /* ===== SLIDE 02: REDUCED-DENSITY WORK STAGE (ONLY 4 ELEMENTS ON LEFT, QUIET ARTBOARD ON RIGHT) ===== */
   .stage-grid {
@@ -407,16 +387,58 @@
   }
 
   .cta-underline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.1em;
-    padding-bottom: 6px;
-    border-bottom: 1.5px solid var(--ink);
+    line-height: 1;
+    padding: 9px 14px;
+    margin-left: -14px;
+    border-radius: 999px;
+    background: transparent;
+    transition: background 0.2s var(--ease);
   }
-  .cta-underline:hover { opacity: 0.55; }
+  .cta-underline::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: calc(14px + 0.1em);
+    bottom: 2px;
+    height: 2px;
+    background: var(--accent);
+    transition: opacity 0.2s ease;
+  }
+  .cta-underline:hover { background: var(--accent-hover); }
+  .cta-underline:hover::after { opacity: 0; }
 
-  .cta-subtle { font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
-  .cta-subtle:hover { color: var(--ink); }
+  .cta-subtle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    transition: color 0.2s ease, background 0.2s var(--ease);
+  }
+  .cta-subtle::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: calc(14px + 0.08em);
+    bottom: 2px;
+    height: 1px;
+    background: var(--line);
+    transition: opacity 0.2s ease;
+  }
+  .cta-subtle:hover { color: var(--ink); background: var(--accent-hover); }
+  .cta-subtle:hover::after { opacity: 0; }
 
   /* ===== QUIET STUDIO ARTBOARD (ZERO DECORATIVE CHROME, ZERO WATERMARKS) ===== */
   .artboard {
@@ -527,11 +549,9 @@
     opacity: 0;
     transform: scale(1.03);
     pointer-events: none;
-    filter: grayscale(100%) contrast(1.08);
-    transition: opacity 0.45s var(--ease), transform 0.55s var(--ease), filter 0.35s ease;
+    transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
   }
   .grep-shot.active { opacity: 1; transform: scale(1); pointer-events: auto; }
-  .grep-shot.active:hover { filter: none; }
 
   .media-switcher {
     position: absolute;
@@ -597,15 +617,32 @@
   .reach-val { font-family: var(--display); font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -0.02em; }
 
   .pill-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.1em;
-    padding: 8px 16px;
-    border: 1px solid var(--ink);
+    line-height: 1;
+    padding: 9px 14px;
+    border: none;
     border-radius: 999px;
-    transition: all 0.2s var(--ease);
+    background: transparent;
+    color: var(--ink);
+    transition: background 0.2s var(--ease), color 0.2s ease;
   }
-  .pill-btn:hover { background: var(--ink); color: #FFFFFF; }
+  .pill-btn::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: calc(14px + 0.1em);
+    bottom: 2px;
+    height: 1px;
+    background: var(--line);
+    transition: opacity 0.2s ease;
+  }
+  .pill-btn:hover { background: var(--accent-hover); color: var(--ink); }
+  .pill-btn:hover::after { opacity: 0; }
 
   /* ===== CONTEXT-AWARE BOTTOM DOCK (VISIBLE ONLY ON WORK & DETAILS) ===== */
   .bottom-dock {
@@ -633,31 +670,34 @@
     margin: 0 auto;
     padding: 0 var(--gut);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
 
   .proj-tab {
     text-align: left;
-    padding: 10px 10px 10px 0;
+    padding: 12px 14px;
     position: relative;
     opacity: 0.4;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.25s ease, background 0.25s ease;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
   .proj-tab:hover { opacity: 0.85; }
-  .proj-tab.active { opacity: 1; }
+  .proj-tab.active {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(192, 176, 160, 0.22), transparent);
+  }
 
   .proj-tab::after {
     content: '';
     position: absolute;
     left: 0;
-    right: 16px;
+    right: 0;
     top: -1px;
-    height: 2px;
-    background: var(--ink);
+    height: 3px;
+    background: var(--accent);
     transform: scaleX(var(--step-fill, 0));
     transform-origin: left;
     transition: transform 0.35s var(--ease);
@@ -741,9 +781,9 @@
     margin-top: 40px;
     padding: 28px 32px;
     background: var(--surface);
-    border-left: 3px solid var(--ink);
+    border-left: 3px solid var(--accent);
   }
-  .tradeoff-tag { font-family: var(--display); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; margin-bottom: 12px; color: var(--muted); }
+  .tradeoff-tag { display: inline-block; padding: 3px 8px; background: var(--accent-soft); font-family: var(--display); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; margin-bottom: 12px; color: var(--ink); }
   .tradeoff p { font-size: 15.5px; line-height: 1.72; max-width: 62ch; }
 
   .flow-block {
@@ -766,6 +806,242 @@
   .kpi-desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
 
   .cs-next { padding-top: 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+  /* ===== GREP LAUNCH SCREEN (BURROW PIXEL MOLE) ===== */
+  .grep-splash {
+    --grep-bg: #0b0d10;
+    --grep-prompt: #7fe0a3;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--grep-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+    cursor: pointer;
+  }
+  .grep-splash.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .grep-splash-stage {
+    --b-size: 96px;
+    position: relative;
+    width: 240px;
+    user-select: none;
+  }
+  .grep-splash-sky {
+    position: relative;
+    height: calc(var(--b-size) * 1.55);
+    overflow: hidden;
+  }
+  .grep-splash-mole {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: var(--b-size);
+    height: var(--b-size);
+    margin-left: calc(var(--b-size) / -2);
+    overflow: hidden;
+  }
+  .grep-splash-body {
+    display: block;
+    transform: translateY(100%);
+    transition: transform 0.24s steps(5);
+  }
+  .grep-splash.is-up .grep-splash-body {
+    transform: translateY(0%);
+  }
+  .grep-splash-body svg, .grep-splash-mark svg {
+    display: block;
+    image-rendering: pixelated;
+  }
+  .grep-splash-mark {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--b-size) * 1.04);
+    margin-left: calc(var(--b-size) * -0.16);
+    opacity: 0;
+  }
+  .grep-splash.is-bang .grep-splash-mark {
+    animation: gt-pop 0.2s steps(3) both;
+  }
+  .grep-splash-dust {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 0;
+  }
+  .grep-splash-dust i {
+    position: absolute;
+    bottom: 0;
+    width: calc(var(--b-size) / 12);
+    height: calc(var(--b-size) / 12);
+    background: #8a5a3a;
+    opacity: 0;
+  }
+  .grep-splash.is-dust .grep-splash-dust i {
+    animation: gt-dust 0.45s steps(5) forwards;
+  }
+  .grep-splash-dust i:nth-child(1) { --dx: -1.1; --dy: -0.9; }
+  .grep-splash-dust i:nth-child(2) { --dx: -0.6; --dy: -1.3; animation-delay: 0.04s; background: #6a4228; }
+  .grep-splash-dust i:nth-child(3) { --dx: 0.7; --dy: -1.2; animation-delay: 0.02s; }
+  .grep-splash-dust i:nth-child(4) { --dx: 1.2; --dy: -0.8; animation-delay: 0.06s; background: #6a4228; }
+  .grep-splash-ground {
+    height: calc(var(--b-size) / 6);
+    background: repeating-linear-gradient(90deg, #8a5a3a 0 calc(var(--b-size) / 4), #6a4228 calc(var(--b-size) / 4) calc(var(--b-size) / 3));
+    border-top: calc(var(--b-size) / 16) solid #6a4228;
+  }
+  .grep-splash-label {
+    font-family: var(--code);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--grep-prompt);
+    text-transform: uppercase;
+  }
+
+  /* ===== GREP DETAIL COLOR PALETTE (TERMINAL DARK) ===== */
+  body.theme-grep {
+    --bg: #0b0d10;
+    --surface: #14171c;
+    --line: #2e343d;
+    --muted: #99a2ad;
+    --ink: #e7e9ec;
+    --grep-prompt: #7fe0a3;
+    --grep-command: #86c8ff;
+    --grep-raised: #1c2027;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  body.theme-grep .nav {
+    background: var(--bg);
+    border-bottom-color: var(--line);
+  }
+  body.theme-grep .bottom-dock {
+    background: var(--surface);
+    border-top-color: var(--line);
+  }
+  body.theme-grep .pill-btn {
+    color: var(--ink);
+  }
+  body.theme-grep .pill-btn:hover,
+  body.theme-grep .cta-underline:hover {
+    background: rgba(127, 224, 163, 0.16);
+    color: var(--grep-prompt);
+  }
+  body.theme-grep .cta-underline::after {
+    background: var(--grep-prompt);
+  }
+  body.theme-grep #view-grep .cs-title {
+    color: var(--grep-prompt);
+    font-family: var(--code);
+    letter-spacing: -0.02em;
+  }
+  body.theme-grep #view-grep .label {
+    background: rgba(127, 224, 163, 0.14);
+    color: var(--grep-prompt);
+  }
+  body.theme-grep #view-grep .label::before {
+    background: var(--grep-prompt);
+  }
+  body.theme-grep #view-grep .tradeoff-tag,
+  body.theme-grep #view-grep .flow-block .dim {
+    color: var(--grep-prompt);
+  }
+  body.theme-grep .proj-tab.active {
+    background: linear-gradient(180deg, rgba(127, 224, 163, 0.14), transparent);
+  }
+  body.theme-grep #view-grep .tradeoff {
+    background: var(--surface);
+    border-color: var(--line);
+    border-left: 3px solid var(--grep-prompt);
+  }
+  body.theme-grep #view-grep .flow-block {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  body.theme-grep #view-grep .flow-block code,
+  body.theme-grep #view-grep a {
+    color: var(--grep-command);
+  }
+  body.theme-grep #view-grep .meta-strip,
+  body.theme-grep #view-grep .meta-cell,
+  body.theme-grep #view-grep .cs-table th,
+  body.theme-grep #view-grep .cs-table td {
+    border-color: var(--line);
+  }
+  body.theme-grep #view-grep .tradeoff-tag {
+    background: rgba(127, 224, 163, 0.14);
+    color: var(--grep-prompt);
+  }
+  body.theme-grep .proj-tab::after {
+    background: var(--grep-prompt);
+  }
+
+  /* ===== GREP SCROLL-DRIVEN BOTTOM MOLE ===== */
+  .grep-scroll-burrow {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--dock-h);
+    height: 44px;
+    z-index: 49;
+    pointer-events: none;
+    display: none;
+  }
+  body.theme-grep .grep-scroll-burrow {
+    display: block;
+  }
+  .grep-scroll-track {
+    position: relative;
+    width: 100%;
+    max-width: var(--max);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 var(--gut);
+  }
+  .grep-scroll-lane {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .grep-scroll-actor {
+    position: absolute;
+    bottom: 0;
+    left: 0%;
+    transform: translateX(-50%);
+    transition: left 0.08s linear;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .grep-scroll-actor svg {
+    display: block;
+    image-rendering: pixelated;
+  }
+  .grep-scroll-actor.is-digging {
+    animation: gt-dig-wiggle 0.18s steps(2) infinite;
+  }
+  @keyframes gt-dig-wiggle {
+    0% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-2px); }
+    100% { transform: translateX(-50%) translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grep-scroll-actor { transition: none; animation: none !important; }
+  }
+  @keyframes gt-pop { from { transform: translateY(40%) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes gt-dust { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(calc(var(--b-size) * var(--dx)), calc(var(--b-size) * var(--dy))); } }
+  @media (prefers-reduced-motion: reduce) {
+    .grep-splash, .grep-splash-body { transition: none; }
+    .grep-splash-mark, .grep-splash-dust i { animation: none; }
+  }
 </style>
 </head>
 <body class="deck-mode">
@@ -779,7 +1055,6 @@
         <button class="nav-slide-btn" data-go-slide="1">02 WORK</button>
         <button class="nav-slide-btn" data-go-slide="2">03 CONTACT</button>
         <a href="https://github.com/carti1108" target="_blank">GITHUB ↗</a>
-        <button class="theme-btn" id="themeBtn" type="button">DARK</button>
       </nav>
     </div>
   </header>
@@ -831,44 +1106,30 @@
         <section class="deck-slide" data-slide="1">
           <div class="wrap slide-anim">
             <div class="stage-grid">
-              <!-- PANEL 0: Custom RIBs -->
+              <!-- PANEL 0: grep -->
               <div class="stage-panel active" data-panel="0">
                 <div class="stage-left">
                   <div class="stage-title-block">
-                    <h2 class="stage-title">Custom RIBs</h2>
+                    <h2 class="stage-title">grep</h2>
                     <p class="stage-desc">
-                      uber/RIBs-iOS 생명주기를 Swift 6와 KMP로 옮겨 수동 브리지 코드를 제거한 크로스플랫폼 코어.
+                      저장 자료를 자연어·파이프 명령으로 검색해 AI 도구용 텍스트로 복사하는 아카이빙 서비스.
                     </p>
                   </div>
                   <div class="stage-actions">
-                    <button class="cta-underline" onclick="navigate('ribs')">DETAILS →</button>
-                    <a class="cta-subtle" href="https://github.com/carti1108/carti-RIBs-Swift" target="_blank">GITHUB ↗</a>
+                    <button class="cta-underline" onclick="navigate('grep')">DETAILS →</button>
+                    <a class="cta-subtle" href="https://github.com/delightPIP/grep" target="_blank">GITHUB ↗</a>
                   </div>
                 </div>
 
                 <div class="stage-right">
-                  <div class="artboard">
-                    <div class="ribs-nodes-row">
-                      <button class="ribs-node selected" data-node="shell">
-                        <span class="rn-idx">01</span>
-                        <span class="rn-name">SHELL</span>
-                      </button>
-                      <button class="ribs-node" data-node="channel">
-                        <span class="rn-idx">02</span>
-                        <span class="rn-name">CHANNEL</span>
-                      </button>
-                      <button class="ribs-node" data-node="core">
-                        <span class="rn-idx">03</span>
-                        <span class="rn-name">RIB CORE</span>
-                      </button>
-                      <button class="ribs-node" data-node="seam">
-                        <span class="rn-idx">04</span>
-                        <span class="rn-name">OS SEAM</span>
-                      </button>
-                    </div>
-                    <div class="artboard-readout" id="ribsReadout">
-                      <strong>01 / SHELL</strong>
-                      <span>뷰 렌더링과 앱 진입점을 담당합니다. 비즈니스 로직과 라우팅 상태는 코어에 둡니다.</span>
+                  <div class="artboard media-board">
+                    <img class="grep-shot active" data-shot-img="web" src="assets/web-01-Main.png" alt="grep 웹 메인 실행 화면">
+                    <img class="grep-shot" data-shot-img="desktop" src="assets/desktop-D1-DeskIdle.png" alt="grep 데스크톱 실행 화면">
+                    <img class="grep-shot" data-shot-img="mobile" src="assets/mobile-M3-MobileSearch.png" alt="grep 모바일 검색 실행 화면">
+                    <div class="media-switcher">
+                      <button class="media-pill active" data-shot="web">WEB</button>
+                      <button class="media-pill" data-shot="desktop">DESKTOP</button>
+                      <button class="media-pill" data-shot="mobile">MOBILE</button>
                     </div>
                   </div>
                 </div>
@@ -914,62 +1175,44 @@
                 </div>
               </div>
 
-              <!-- PANEL 2: grep -->
+              <!-- PANEL 2: Custom RIBs -->
               <div class="stage-panel" data-panel="2">
                 <div class="stage-left">
                   <div class="stage-title-block">
-                    <h2 class="stage-title">grep</h2>
+                    <h2 class="stage-title">Custom RIBs</h2>
                     <p class="stage-desc">
-                      저장 자료를 자연어·파이프 명령으로 검색해 AI 도구용 텍스트로 복사하는 아카이빙 서비스.
+                      uber/RIBs-iOS 생명주기를 Swift 6와 KMP로 옮겨 수동 브리지 코드를 제거한 크로스플랫폼 코어.
                     </p>
                   </div>
                   <div class="stage-actions">
-                    <button class="cta-underline" onclick="navigate('grep')">DETAILS →</button>
-                    <a class="cta-subtle" href="https://github.com/delightPIP/grep" target="_blank">GITHUB ↗</a>
-                  </div>
-                </div>
-
-                <div class="stage-right">
-                  <div class="artboard media-board">
-                    <img class="grep-shot active" data-shot-img="web" src="assets/web-01-Main.png" alt="grep 웹 메인 실행 화면">
-                    <img class="grep-shot" data-shot-img="desktop" src="assets/desktop-D1-DeskIdle.png" alt="grep 데스크톱 실행 화면">
-                    <img class="grep-shot" data-shot-img="mobile" src="assets/mobile-M3-MobileSearch.png" alt="grep 모바일 검색 실행 화면">
-                    <div class="media-switcher">
-                      <button class="media-pill active" data-shot="web">WEB</button>
-                      <button class="media-pill" data-shot="desktop">DESKTOP</button>
-                      <button class="media-pill" data-shot="mobile">MOBILE</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- PANEL 3: Rebuilding -->
-              <div class="stage-panel" data-panel="3">
-                <div class="stage-left">
-                  <div class="stage-title-block">
-                    <h2 class="stage-title">Brewing · Music</h2>
-                    <p class="stage-desc">
-                      기존 포트폴리오용 v1을 폐기하고, 개인 사용 목적의 기능으로 v2를 재설계 중입니다.
-                    </p>
-                  </div>
-                  <div class="stage-actions">
-                    <a class="cta-underline" href="https://github.com/carti1108" target="_blank">GITHUB ↗</a>
+                    <button class="cta-underline" onclick="navigate('ribs')">DETAILS →</button>
+                    <a class="cta-subtle" href="https://github.com/carti1108/carti-RIBs-Swift" target="_blank">GITHUB ↗</a>
                   </div>
                 </div>
 
                 <div class="stage-right">
                   <div class="artboard">
-                    <div class="rebuild-split">
-                      <div class="rb-col is-step">
-                        <div class="rb-tag">01 / DISCARDED</div>
-                        <div class="rb-big">V1 STOPPED.</div>
-                        <p>기존 앱을 모방한 수준의 v1을 중단했습니다.</p>
-                      </div>
-                      <div class="rb-col">
-                        <div class="rb-tag">02 / CURRENT</div>
-                        <div class="rb-big">V2 IN PROGRESS.</div>
-                        <p>실제 사용 기능 기준으로 v2를 재설계 중입니다. 완성 및 배포 후 실행 화면과 함께 추가합니다.</p>
-                      </div>
+                    <div class="ribs-nodes-row">
+                      <button class="ribs-node selected" data-node="shell">
+                        <span class="rn-idx">01</span>
+                        <span class="rn-name">SHELL</span>
+                      </button>
+                      <button class="ribs-node" data-node="channel">
+                        <span class="rn-idx">02</span>
+                        <span class="rn-name">CHANNEL</span>
+                      </button>
+                      <button class="ribs-node" data-node="core">
+                        <span class="rn-idx">03</span>
+                        <span class="rn-name">RIB CORE</span>
+                      </button>
+                      <button class="ribs-node" data-node="seam">
+                        <span class="rn-idx">04</span>
+                        <span class="rn-name">OS SEAM</span>
+                      </button>
+                    </div>
+                    <div class="artboard-readout" id="ribsReadout">
+                      <strong>01 / SHELL</strong>
+                      <span>뷰 렌더링과 앱 진입점을 담당합니다. 비즈니스 로직과 라우팅 상태는 코어에 둡니다.</span>
                     </div>
                   </div>
                 </div>
@@ -1025,7 +1268,7 @@
     <div class="read-wrap case-wrap">
       <div class="cs-top-bar">
         <button class="pill-btn" onclick="goHomeSlide(1)">← BACK TO WORK</button>
-        <span style="font-size:12px;color:var(--muted);">DETAIL 01 / 03</span>
+        <span style="font-size:12px;color:var(--muted);">DETAIL 03 / 03</span>
       </div>
       <span class="label">FRAMEWORK &amp; ARCHITECTURE</span>
       <h1 class="cs-title">Custom RIBs</h1>
@@ -1070,8 +1313,8 @@
       </section>
 
       <div class="cs-next">
-        <button class="pill-btn" onclick="goHomeSlide(1)">← BACK TO WORK</button>
-        <button class="cta-underline" onclick="navigate('keymanage')">NEXT: KEYMANAGE →</button>
+        <button class="pill-btn" onclick="navigate('keymanage')">← PREV: KEYMANAGE</button>
+        <button class="cta-underline" onclick="goHomeSlide(2)">03 CONTACT →</button>
       </div>
     </div>
   </div>
@@ -1127,8 +1370,8 @@
       </section>
 
       <div class="cs-next">
-        <button class="pill-btn" onclick="navigate('ribs')">← PREV: CUSTOM RIBS</button>
-        <button class="cta-underline" onclick="navigate('grep')">NEXT: GREP →</button>
+        <button class="pill-btn" onclick="navigate('grep')">← PREV: GREP</button>
+        <button class="cta-underline" onclick="navigate('ribs')">NEXT: CUSTOM RIBS →</button>
       </div>
     </div>
   </div>
@@ -1138,7 +1381,7 @@
     <div class="read-wrap case-wrap">
       <div class="cs-top-bar">
         <button class="pill-btn" onclick="goHomeSlide(1)">← BACK TO WORK</button>
-        <span style="font-size:12px;color:var(--muted);">DETAIL 03 / 03</span>
+        <span style="font-size:12px;color:var(--muted);">DETAIL 01 / 03</span>
       </div>
       <span class="label">AI ARCHIVING &amp; SEARCH</span>
       <h1 class="cs-title">grep</h1>
@@ -1200,8 +1443,8 @@
       </section>
 
       <div class="cs-next">
-        <button class="pill-btn" onclick="navigate('keymanage')">← PREV: KEYMANAGE</button>
-        <button class="cta-underline" onclick="goHomeSlide(2)">03 CONTACT →</button>
+        <button class="pill-btn" onclick="goHomeSlide(1)">← BACK TO WORK</button>
+        <button class="cta-underline" onclick="navigate('keymanage')">NEXT: KEYMANAGE →</button>
       </div>
     </div>
   </div>
@@ -1209,28 +1452,45 @@
   <!-- ==================== CONTEXT-AWARE BOTTOM DOCK (WORK & DETAILS ONLY) ==================== -->
   <nav class="bottom-dock" aria-label="프로젝트 빠른 전환">
     <div class="proj-tabs" role="tablist">
-      <button class="proj-tab active" data-stage="0" data-case="ribs">
-        <span class="tab-num">01 / FRAMEWORK</span>
-        <span class="tab-name">Custom RIBs</span>
-        <span class="tab-sub">Swift 6 · KMP</span>
+      <button class="proj-tab active" data-stage="0" data-case="grep">
+        <span class="tab-num">01 / SEARCH &amp; AI</span>
+        <span class="tab-name">grep</span>
+        <span class="tab-sub">실행 화면 3종</span>
       </button>
       <button class="proj-tab" data-stage="1" data-case="keymanage">
         <span class="tab-num">02 / SECURITY</span>
         <span class="tab-name">KeyManage</span>
         <span class="tab-sub">Zero-Knowledge E2EE</span>
       </button>
-      <button class="proj-tab" data-stage="2" data-case="grep">
-        <span class="tab-num">03 / SEARCH &amp; AI</span>
-        <span class="tab-name">grep</span>
-        <span class="tab-sub">실행 화면 3종</span>
-      </button>
-      <button class="proj-tab" data-stage="3" data-case="home">
-        <span class="tab-num">04 / REBUILDING</span>
-        <span class="tab-name">Brewing · Music</span>
-        <span class="tab-sub">v1 → v2</span>
+      <button class="proj-tab" data-stage="2" data-case="ribs">
+        <span class="tab-num">03 / FRAMEWORK</span>
+        <span class="tab-name">Custom RIBs</span>
+        <span class="tab-sub">Swift 6 · KMP</span>
       </button>
     </div>
   </nav>
+
+  <div id="grep-scroll-burrow" class="grep-scroll-burrow" aria-hidden="true">
+    <div class="grep-scroll-track">
+      <div class="grep-scroll-lane">
+        <div id="grep-scroll-actor" class="grep-scroll-actor"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="grep-launch-splash" class="grep-splash" role="presentation" aria-hidden="true">
+    <div class="grep-splash-stage">
+      <div class="grep-splash-sky">
+        <div id="grep-splash-mark" class="grep-splash-mark"></div>
+        <div class="grep-splash-mole">
+          <span id="grep-splash-body" class="grep-splash-body"></span>
+        </div>
+        <div class="grep-splash-dust"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="grep-splash-ground"></div>
+    </div>
+    <div class="grep-splash-label">GREP</div>
+  </div>
 
 <script>
   // 0. Hero Title Alternating Multi-Animation (4.2s)
@@ -1262,34 +1522,7 @@
     }, 4200);
   }
 
-  // 1. Dark / Light Mode Toggle
-  const themeBtn = document.getElementById('themeBtn');
-  function syncThemeLabel() {
-    if (themeBtn) themeBtn.textContent = document.documentElement.classList.contains('dark') ? 'LIGHT' : 'DARK';
-  }
-  if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.classList.add('dark');
-  syncThemeLabel();
-
-  themeBtn?.addEventListener('click', e => {
-    const toggle = () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
-      syncThemeLabel();
-    };
-    if (!document.startViewTransition) { toggle(); return; }
-    const x = e.clientX || window.innerWidth - 60;
-    const y = e.clientY || 28;
-    const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    const t = document.startViewTransition(toggle);
-    t.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
-        { duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
-      );
-    });
-  });
-
-  // 2. Deck & Context-Aware Dock
+  // 1. Deck & Context-Aware Dock
   const deckTrack = document.getElementById('deckTrack');
   const slides = document.querySelectorAll('.deck-slide');
   const railBtns = document.querySelectorAll('.rail-btn');
@@ -1467,14 +1700,16 @@
     const isHome = target === 'home';
     document.body.classList.toggle('deck-mode', isHome);
     document.body.classList.toggle('case-mode', !isHome);
+    document.body.classList.toggle('theme-grep', target === 'grep');
     if (isHome) {
       if (typeof slideIdx === 'number') setSlide(slideIdx);
     } else {
       window.scrollTo({ top: 0 });
-      const idx = { ribs: 0, keymanage: 1, grep: 2 };
+      const idx = { grep: 0, keymanage: 1, ribs: 2 };
       if (target in idx) setStage(idx[target], 0);
     }
     syncDockVisibility();
+    if (target === 'grep') updateGrepScrollMole(false);
   }
 
   function goHomeSlide(idx) {
@@ -1482,12 +1717,149 @@
     renderView('home', idx);
   }
 
+  let grepSplashPlayed = false;
+
   function navigate(name) {
     history.pushState({ name }, '', `#case-${name}`);
-    renderView(name);
+    if (name === 'grep' && !grepSplashPlayed) {
+      grepSplashPlayed = true;
+      playGrepSplash(() => renderView(name));
+    } else {
+      cancelGrepSplash();
+      renderView(name);
+    }
   }
 
+  // Grep Pixel Mole Launch Screen & Scroll Burrow (Grep.Burrow)
+  const MOLE_PAL = { M: '#4a4460', R: '#6a4228', h: '#f5c9a3', m: '#6c6585', o: '#16120f', q: '#99a2ad', r: '#8a5a3a', s: '#f2a0a8', w: '#fbfbf8', y: '#f2c86b' };
+  const MOLE_FRAMES = {
+    up: ['................','................','................','................','.....oooooo.....','....ommmmmmo....','...ommmmmmmmo...','...omommmmomo...','..ommomssmommo..','..ommmssssmmmo..','..ohhmmmmmmhho..','.ohhhmmMMmmhhho.','.ommmmMMMMmmmmo.','..ommmmmmmmmmo..','..ommmmmmmmmmo..','...oooooooooo...'],
+    catch: ['................','................','................','.oo..........oo.','ohho.oooooo.ohho','ohhoommmmmmoohho','.ohommmmmmmmoho.','..ohmommmmomho..','..ommomssmommo..','..ommmssssmmmo..','..ommmmmmmmmmo..','..ommmmMMmmmmo..','..ommmMMMMmmmo..','..ommmmmmmmmmo..','..ommmmmmmmmmo..','...oooooooooo...']
+  };
+  const MOLE_MOUND = ['......rrrr......','....rrRrrrrr....','..rrrrrrrRrrrr..','.rRrrrrrrrrrrRr.'];
+  const MOLE_BANG = ['.ooo.','.oyo.','.oyo.','.oyo.','.ooo.','.oyo.','.ooo.'];
+
+  function renderPixelSvg(rows, scale) {
+    const h = rows.length, w = rows[0].length;
+    let rects = '';
+    rows.forEach((row, y) => {
+      let x = 0;
+      while (x < row.length) {
+        const ch = row.charAt(x);
+        let run = 1;
+        while (x + run < row.length && row.charAt(x + run) === ch) run++;
+        if (ch !== '.') rects += `<rect x="${x}" y="${y}" width="${run}" height="1" fill="${MOLE_PAL[ch]}"/>`;
+        x += run;
+      }
+    });
+    return `<svg viewBox="0 0 ${w} ${h}" width="${w * scale}" height="${h * scale}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+  }
+
+  const grepSplashEl = document.getElementById('grep-launch-splash');
+  const grepSplashBody = document.getElementById('grep-splash-body');
+  const grepSplashMark = document.getElementById('grep-splash-mark');
+  if (grepSplashMark) grepSplashMark.innerHTML = renderPixelSvg(MOLE_BANG, 6);
+  let grepSplashTimers = [];
+  let grepSplashFinish = null;
+
+  function cancelGrepSplash() {
+    grepSplashTimers.forEach(clearTimeout);
+    grepSplashTimers = [];
+    if (grepSplashEl) grepSplashEl.classList.remove('is-open', 'is-up', 'is-bang', 'is-dust');
+    grepSplashFinish = null;
+  }
+
+  function finishGrepSplashNow() {
+    const fn = grepSplashFinish;
+    cancelGrepSplash();
+    if (fn) fn();
+  }
+
+  function playGrepSplash(onDone) {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!grepSplashEl || !grepSplashBody || prefersReduced) {
+      onDone();
+      return;
+    }
+    cancelGrepSplash();
+    grepSplashFinish = onDone;
+
+    grepSplashBody.innerHTML = renderPixelSvg(MOLE_FRAMES.up, 6);
+    grepSplashEl.classList.add('is-open');
+    void grepSplashEl.offsetWidth;
+    grepSplashEl.classList.add('is-dust', 'is-up');
+
+    grepSplashTimers.push(setTimeout(() => {
+      grepSplashBody.innerHTML = renderPixelSvg(MOLE_FRAMES.catch, 6);
+      grepSplashEl.classList.add('is-bang');
+    }, 300));
+
+    grepSplashTimers.push(setTimeout(() => {
+      onDone();
+      grepSplashFinish = null;
+      grepSplashEl.classList.remove('is-open');
+    }, 900));
+
+    grepSplashTimers.push(setTimeout(() => {
+      cancelGrepSplash();
+    }, 1100));
+  }
+
+  grepSplashEl?.addEventListener('click', finishGrepSplashNow);
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && grepSplashFinish) finishGrepSplashNow();
+  });
+
+  // Scroll-driven Mole inside #view-grep
+  const grepScrollActor = document.getElementById('grep-scroll-actor');
+  const MOLE_SVG_UP_SM = renderPixelSvg(MOLE_FRAMES.up, 2.5);
+  const MOLE_SVG_CATCH_SM = renderPixelSvg(MOLE_FRAMES.catch, 2.5);
+  const MOLE_SVG_MOUND_SM = renderPixelSvg(MOLE_MOUND, 2.5);
+  const MOLE_SVG_BANG_SM = renderPixelSvg(MOLE_BANG, 2);
+  let grepScrollStopTimer = null;
+  let grepScrollPose = '';
+
+  function setGrepScrollPose(pose) {
+    if (!grepScrollActor || grepScrollPose === pose) return;
+    grepScrollPose = pose;
+    grepScrollActor.classList.toggle('is-digging', pose === 'dig');
+    if (pose === 'dig') {
+      grepScrollActor.innerHTML = MOLE_SVG_MOUND_SM;
+    } else if (pose === 'end') {
+      grepScrollActor.innerHTML = MOLE_SVG_BANG_SM + MOLE_SVG_CATCH_SM;
+    } else {
+      grepScrollActor.innerHTML = MOLE_SVG_UP_SM;
+    }
+  }
+
+  function updateGrepScrollMole(isScrolling) {
+    if (!grepScrollActor || !document.body.classList.contains('theme-grep')) return;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    const pct = 3 + ratio * 94;
+    grepScrollActor.style.left = `${pct}%`;
+
+    if (ratio >= 0.96) {
+      clearTimeout(grepScrollStopTimer);
+      setGrepScrollPose('end');
+    } else if (isScrolling) {
+      setGrepScrollPose('dig');
+      clearTimeout(grepScrollStopTimer);
+      grepScrollStopTimer = setTimeout(() => {
+        const curRatio = Math.max(0, Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
+        setGrepScrollPose(curRatio >= 0.96 ? 'end' : 'idle');
+      }, 180);
+    } else {
+      setGrepScrollPose('idle');
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (document.body.classList.contains('theme-grep')) updateGrepScrollMole(true);
+  }, { passive: true });
+
   window.addEventListener('popstate', () => {
+    cancelGrepSplash();
     const h = location.hash;
     if (h === '#case-ribs') renderView('ribs');
     else if (h === '#case-keymanage') renderView('keymanage');

@@ -31,7 +31,8 @@
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: none; -ms-overflow-style: none; }
+  *::-webkit-scrollbar { display: none; }
 
   html, body {
     height: 100%;
@@ -298,13 +299,13 @@
   .hero-foot {
     border-top: 1px solid var(--line);
     padding-top: 24px;
-    display: grid;
-    grid-template-columns: 0.9fr 1.6fr auto;
-    gap: 32px;
-    align-items: end;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
   }
 
-  @media (max-width: 860px) { .hero-foot { grid-template-columns: 1fr; gap: 16px; } }
+  @media (max-width: 860px) { .hero-foot { flex-wrap: wrap; gap: 16px; } }
 
   .hero-id { font-size: 13px; color: var(--muted); line-height: 1.65; }
   .hero-id strong { color: var(--ink); display: block; font-weight: 600; }
@@ -646,21 +647,115 @@
     }
   }
 
-  /* ===== SLIDE 03: QUIET CONTACT (NO DOCK) ===== */
+  /* 04 NEXT artboard */
+  .next-board-body {
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .next-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border: 1px solid var(--ink);
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+  }
+  .next-headline {
+    font-family: var(--display);
+    font-size: clamp(26px, 3vw, 42px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .next-note {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 48ch;
+  }
+
+  /* ===== SLIDE 03: ABOUT & CONTACT (NO DOCK) ===== */
+  .about-shell {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 4.5vh, 48px);
+  }
+  .about-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .about-body-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(32px, 6vw, 88px);
+    align-items: start;
+  }
+  .about-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 52ch;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .about-lead {
+    font-size: clamp(18px, 1.55vw, 22px);
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .about-body {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .about-meta-table {
+    border-top: 1px solid var(--line);
+  }
+  .about-meta-table .reach-row {
+    padding: 16px 0;
+  }
+  .about-meta-table .reach-row:first-child {
+    padding-top: 16px;
+  }
+  .about-meta-table .reach-val {
+    font-size: 15.5px;
+    font-weight: 500;
+  }
+  @media (max-width: 860px) {
+    .about-shell { gap: 20px; }
+    .about-header { padding-bottom: 16px; }
+    .about-body-grid { grid-template-columns: 1fr; gap: 24px; }
+    .about-prose { gap: 12px; }
+    .about-lead { font-size: 16px; }
+    .about-body { font-size: 13.5px; line-height: 1.65; }
+    .about-meta-table .reach-row { padding: 12px 0; }
+    .about-meta-table .reach-val { font-size: 14px; }
+  }
   .contact-grid {
     display: grid;
     grid-template-columns: 0.9fr 1.2fr;
     gap: clamp(36px, 6vw, 96px);
-    align-items: end;
+    align-items: start;
   }
   @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
 
   .contact-mega {
     font-family: var(--display);
-    font-size: clamp(56px, 9.2vw, 144px);
+    font-size: clamp(44px, 7vw, 104px);
     font-weight: 600;
-    line-height: 0.88;
-    letter-spacing: -0.055em;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
   }
 
   .contact-lead {
@@ -731,7 +826,7 @@
     margin: 0 auto;
     padding: 0 var(--gut);
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
   }
 
@@ -769,6 +864,11 @@
   .tab-name { font-family: var(--display); font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
   .tab-sub { font-size: 11px; color: var(--muted); }
   @media (max-width: 780px) { .tab-sub { display: none; } .tab-name { font-size: 13px; } }
+  @media (max-width: 640px) {
+    .bottom-dock { height: auto; padding: 6px 0; }
+    .proj-tabs { grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 0 14px; }
+    .proj-tab { padding: 8px 10px; }
+  }
 
   /* ===== DETAILS: NARROW EDITORIAL READING COLUMN (960px + WIDE MARGINS) ===== */
   .case-wrap {
@@ -818,9 +918,10 @@
 
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 16px; }
   @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
-  .pair figure { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .pair figure { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
   .pair img { width: 100%; height: 260px; object-fit: cover; object-position: top center; display: block; }
-  .pair figcaption { padding: 12px 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+  .pair img.is-mobile-shot { object-fit: contain; padding: 12px 0; background: var(--surface); }
+  .pair figcaption { padding: 12px 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); background: var(--bg); }
 
   /* Generous vertical rhythm between sections (Linear Method cadence) */
   .cs-sec {
@@ -989,6 +1090,318 @@
     text-transform: uppercase;
   }
 
+  /* ===== KEYMANAGE DETAIL DESIGN SYSTEM (shadcn/ui Light — KeyManage tokens.json) ===== */
+  body.theme-keymanage {
+    --bg: #ffffff;
+    --surface: #f5f5f5;
+    --line: #e5e5e5;
+    --muted: #737373;
+    --ink: #0a0a0a;
+    --km-card: #ffffff;
+    --km-muted-bg: #f5f5f5;
+    --km-primary: #0a0a0a;
+    --km-primary-fg: #ffffff;
+    --km-secure: #059669;
+    --km-danger: #dc2626;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  body.theme-keymanage .nav {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  body.theme-keymanage .bottom-dock {
+    background: var(--km-card);
+    border-top-color: var(--line);
+  }
+  body.theme-keymanage .pill-btn {
+    color: var(--km-primary);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--km-card);
+  }
+  body.theme-keymanage .pill-btn:hover {
+    background: var(--km-primary);
+    color: var(--km-primary-fg);
+    border-color: var(--km-primary);
+  }
+  body.theme-keymanage .cta-underline {
+    color: var(--km-primary);
+    border-radius: 8px;
+  }
+  body.theme-keymanage .cta-underline::after {
+    background: var(--km-primary);
+  }
+  body.theme-keymanage .cta-underline:hover {
+    background: var(--km-muted-bg);
+    color: var(--km-primary);
+  }
+  body.theme-keymanage #view-keymanage .cs-title {
+    color: var(--km-primary);
+    letter-spacing: -0.04em;
+  }
+  body.theme-keymanage #view-keymanage .label {
+    background: var(--km-muted-bg);
+    color: var(--km-primary);
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+  body.theme-keymanage #view-keymanage .label::before {
+    background: var(--km-secure);
+  }
+  body.theme-keymanage #view-keymanage .meta-strip {
+    background: var(--km-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 4px 20px;
+  }
+  body.theme-keymanage #view-keymanage .meta-cell {
+    border-color: var(--line);
+  }
+  body.theme-keymanage #view-keymanage .cs-table {
+    border-top-color: var(--line);
+    border-bottom-color: var(--line);
+  }
+  body.theme-keymanage #view-keymanage .cs-table th,
+  body.theme-keymanage #view-keymanage .cs-table td {
+    border-color: var(--line);
+  }
+  body.theme-keymanage #view-keymanage .cs-table th:nth-child(2) {
+    color: var(--km-danger);
+  }
+  body.theme-keymanage #view-keymanage .cs-table th:nth-child(3) {
+    color: var(--km-secure);
+  }
+  body.theme-keymanage #view-keymanage .cs-table td:nth-child(2) {
+    color: var(--km-danger);
+  }
+  body.theme-keymanage #view-keymanage .cs-table td:nth-child(3) {
+    color: var(--ink);
+  }
+  body.theme-keymanage #view-keymanage .tradeoff {
+    background: var(--km-muted-bg);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--km-primary);
+    border-radius: 12px;
+  }
+  body.theme-keymanage #view-keymanage .tradeoff-tag {
+    background: var(--km-card);
+    color: var(--km-primary);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  body.theme-keymanage #view-keymanage .kpi-strip {
+    background: var(--km-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  body.theme-keymanage #view-keymanage .kpi-num {
+    color: var(--km-primary);
+  }
+  body.theme-keymanage #view-keymanage a {
+    color: var(--km-primary);
+  }
+  body.theme-keymanage .proj-tab.active {
+    background: var(--km-muted-bg);
+  }
+  body.theme-keymanage .proj-tab::after {
+    background: var(--km-primary);
+  }
+
+  /* KeyManage Floating Mini Vault Widget (beside center reading column) */
+  .km-float-wrap {
+    position: fixed;
+    right: 20px;
+    bottom: calc(var(--dock-h) + 24px);
+    z-index: 49;
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  @media (min-width: 1320px) {
+    .km-float-wrap {
+      left: calc(50% + 448px);
+      right: auto;
+      align-items: flex-start;
+    }
+  }
+  body.theme-keymanage .km-float-wrap {
+    display: flex;
+  }
+  .km-demo-card {
+    width: 320px;
+    background: var(--km-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .km-float-wrap.is-collapsed .km-demo-card {
+    display: none;
+  }
+  .km-float-fab {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--km-primary);
+    color: var(--km-primary-fg);
+    font-family: var(--code);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+  }
+  .km-float-wrap.is-collapsed .km-float-fab {
+    display: inline-flex;
+  }
+  .km-demo-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .km-demo-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+  .km-demo-head-r {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .km-demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(5, 150, 105, 0.1);
+    color: var(--km-secure);
+    font-family: var(--code);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .km-demo-badge i {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--km-secure);
+    display: inline-block;
+  }
+  .km-demo-min {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .km-demo-min:hover { color: var(--ink); background: var(--km-muted-bg); }
+  .km-demo-item-k {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .km-demo-pass {
+    font-family: var(--code);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    background: var(--km-muted-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .km-demo-timer {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--km-secure);
+    min-width: 26px;
+    text-align: right;
+  }
+  .km-demo-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 6px;
+  }
+  .km-demo-btn {
+    padding: 7px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--km-card);
+    color: var(--ink);
+    font-family: var(--code);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  .km-demo-btn:hover { background: var(--km-muted-bg); }
+  .km-demo-btn.primary {
+    background: var(--km-primary);
+    color: var(--km-primary-fg);
+    border-color: var(--km-primary);
+  }
+  .km-demo-btn.primary:hover { opacity: 0.88; }
+  .km-strength-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .km-strength-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    flex: 1;
+  }
+  .km-strength-bars span {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--km-secure);
+  }
+  .km-strength-label {
+    font-family: var(--code);
+    font-size: 10px;
+    color: var(--km-secure);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  @media (max-width: 640px) {
+    .km-float-wrap { right: 14px; bottom: 124px; }
+    .km-demo-card { width: min(300px, calc(100vw - 28px)); }
+  }
+
   /* ===== GREP DETAIL COLOR PALETTE (TERMINAL DARK) ===== */
   body.theme-grep {
     --bg: #0b0d10;
@@ -1129,8 +1542,82 @@
   }
   @keyframes gt-pop { from { transform: translateY(40%) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes gt-dust { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(calc(var(--b-size) * var(--dx)), calc(var(--b-size) * var(--dy))); } }
+
+  /* ===== KEYMANAGE VAULT UNLOCK SPLASH ===== */
+  .km-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: #ffffff;
+    color: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .km-splash.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .km-splash-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .km-lock-svg {
+    width: 48px;
+    height: 48px;
+    overflow: visible;
+  }
+  .km-lock-shackle {
+    transform-origin: 30px 22px;
+    transition: transform 0.28s var(--ease), stroke 0.22s ease;
+  }
+  .km-lock-body {
+    transition: stroke 0.22s ease;
+  }
+  .km-splash.is-unlocked .km-lock-shackle {
+    transform: translateY(-5px) rotate(14deg);
+    stroke: #059669;
+  }
+  .km-splash.is-unlocked .km-lock-body {
+    stroke: #059669;
+  }
+  .km-splash-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: #f5f5f5;
+    font-family: var(--code);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #737373;
+    transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
+  }
+  .km-splash-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #a3a3a3;
+    transition: background 0.22s ease;
+  }
+  .km-splash.is-unlocked .km-splash-status {
+    border-color: rgba(5, 150, 105, 0.35);
+    background: rgba(5, 150, 105, 0.08);
+    color: #059669;
+  }
+  .km-splash.is-unlocked .km-splash-dot {
+    background: #059669;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .grep-splash, .grep-splash-body { transition: none; }
+    .grep-splash, .grep-splash-body, .km-splash, .km-lock-shackle, .km-lock-body { transition: none; }
     .grep-splash-mark, .grep-splash-dust i { animation: none; }
   }
 </style>
@@ -1144,7 +1631,7 @@
       <nav class="nav-links">
         <button class="nav-slide-btn is-current" data-go-slide="0">01 INTRO</button>
         <button class="nav-slide-btn" data-go-slide="1">02 WORK</button>
-        <button class="nav-slide-btn" data-go-slide="2">03 CONTACT</button>
+        <button class="nav-slide-btn" data-go-slide="2">03 ABOUT</button>
         <a href="https://github.com/carti1108" target="_blank">GITHUB ↗</a>
       </nav>
     </div>
@@ -1180,13 +1667,9 @@
 
               <div class="hero-foot">
                 <div class="hero-id">
-                  <strong>박기석 · 신입 소프트웨어 엔지니어</strong>
-                  Swift
+                  <strong>박기석</strong>
+                  iOS Developer / Software Engineer
                 </div>
-                <p class="hero-copy">
-                  모든 코드에 선택 근거를 남깁니다. 구현체가 아닌 인터페이스에 의존하며,
-                  <strong>역할 분리와 테스트 가능한 경계</strong>를 설계합니다.
-                </p>
                 <button class="hero-scroll-btn" onclick="goHomeSlide(1)">02 WORK ↓</button>
               </div>
             </div>
@@ -1242,25 +1725,14 @@
                 </div>
 
                 <div class="stage-right">
-                  <div class="artboard">
-                    <div class="km-verdict" id="kmVerdict">
-                      <div class="km-big-status">BLOCKED.</div>
-                      <div class="km-spec-grid">
-                        <div>
-                          <div class="km-spec-k">THREAT</div>
-                          <div class="km-spec-v">암호문 평문 메타 헤더 변조</div>
-                        </div>
-                        <div>
-                          <div class="km-spec-k">DEFENSE</div>
-                          <div class="km-spec-v">AES-256-GCM AAD 태그 검증 실패로 복호화 거부</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="km-pills">
-                      <button class="km-pill active" data-attack="tamper">01 헤더 변조</button>
-                      <button class="km-pill" data-attack="rollback">02 롤백 공격</button>
-                      <button class="km-pill" data-attack="unicode">03 OS 키 불일치</button>
-                      <button class="km-pill" data-attack="memory">04 메모리 잔류</button>
+                  <div class="artboard media-board">
+                    <img class="grep-shot km-shot active" data-km-shot-img="vault" src="assets/km-web-vault.png" alt="KeyManage 웹 볼트 실행 화면">
+                    <img class="grep-shot km-shot" data-km-shot-img="generator" src="assets/km-web-generator.png" alt="KeyManage 비밀번호 생성기 실행 화면">
+                    <img class="grep-shot km-shot" data-shot-img="mobile" data-km-shot-img="mobile" src="assets/km-mobile-vault.png" alt="KeyManage 모바일 볼트 실행 화면">
+                    <div class="media-switcher" role="tablist" aria-label="KeyManage 실행 화면 전환">
+                      <button class="media-pill km-media-pill active" data-km-shot="vault">VAULT</button>
+                      <button class="media-pill km-media-pill" data-km-shot="generator">GENERATOR</button>
+                      <button class="media-pill km-media-pill" data-km-shot="mobile">MOBILE</button>
                     </div>
                   </div>
                 </div>
@@ -1308,21 +1780,63 @@
                   </div>
                 </div>
               </div>
+
+              <!-- PANEL 3: 4th Final Project (In Progress) -->
+              <div class="stage-panel" data-panel="3">
+                <div class="stage-left">
+                  <div class="stage-title-block">
+                    <h2 class="stage-title">최종 프로젝트</h2>
+                    <p class="stage-desc">
+                      4차 프로젝트에서 채울 예정인 자리입니다. 역량 매트릭스의 부족한 항목을 실배포와 사용자 검증으로 보완합니다.
+                    </p>
+                  </div>
+                  <div class="stage-actions">
+                    <button class="cta-subtle" onclick="goHomeSlide(2)">03 ABOUT ↓</button>
+                  </div>
+                </div>
+
+                <div class="stage-right">
+                  <div class="artboard">
+                    <div class="next-board-body">
+                      <span class="next-badge">04 NEXT</span>
+                      <div class="next-headline">준비 중</div>
+                      <p class="next-note">
+                        4차 프로젝트에서 실사용자 배포, 지표 측정, 개선 결과를 기록해 이 자리에 채웁니다.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- SLIDE 03: QUIET CONTACT (NO DOCK) -->
+        <!-- SLIDE 03: ABOUT & CONTACT (NO DOCK) -->
         <section class="deck-slide" data-slide="2">
           <div class="wrap slide-anim">
-            <div class="contact-grid">
-              <h2 class="contact-mega">CONTACT.</h2>
-              <div>
-                <p class="contact-lead">
-                  모든 코드의 동작 방식과 선택 근거를 확인합니다.
-                  <strong>언어와 플랫폼에 경계를 두지 않고</strong> 문제의 원인을 추적합니다.
-                </p>
-                <div class="reach-table">
+            <div class="about-shell">
+              <div class="about-header">
+                <h2 class="contact-mega">ABOUT.</h2>
+              </div>
+              <div class="about-body-grid">
+                <div class="about-prose">
+                  <p class="about-lead">
+                    Swift 개발 입문 후 모든 코드에 이유가 있어야 한다는 원칙을 세웠습니다. 작성한 코드의 동작 방식과 선택 근거 확인을 습관으로 삼았습니다.
+                  </p>
+                  <p class="about-body">
+                    프로젝트 수명은 코드 양보다 역할 분리, 의존성 방향, 테스트 가능한 구조에 의해 결정된다고 생각합니다. 구현체가 아닌 인터페이스 의존 설계를 고민하며 변화에 유연한 아키텍처로 이어 갑니다.
+                  </p>
+                  <p class="about-body">
+                    개발 영역과 언어의 경계에 머물지 않고 문제 근본을 파헤치는 개발자로 일합니다.
+                  </p>
+                </div>
+                <div class="about-meta-table">
+                  <div class="reach-row">
+                    <div>
+                      <div class="reach-key">LANGUAGE</div>
+                      <div class="reach-val">Swift</div>
+                    </div>
+                  </div>
                   <div class="reach-row">
                     <div>
                       <div class="reach-key">EMAIL</div>
@@ -1428,6 +1942,20 @@
         <div class="meta-cell"><div class="meta-k">PERIOD</div><div class="meta-v">2026.10 – 2026.11</div></div>
         <div class="meta-cell"><div class="meta-k">STACK</div><div class="meta-v">KMP · SwiftUI · Compose · React</div></div>
         <div class="meta-cell"><div class="meta-k">REPO</div><div class="meta-v"><a href="https://github.com/carti1108/KeyManage" target="_blank" style="text-decoration:underline;">github.com/carti1108/KeyManage</a></div></div>
+      </div>
+
+      <div class="cs-hero-media">
+        <img src="assets/km-web-vault.png" alt="KeyManage 웹 볼트 실행 화면">
+      </div>
+      <div class="pair">
+        <figure>
+          <img src="assets/km-web-generator.png" alt="KeyManage 비밀번호 생성기 실행 화면">
+          <figcaption>GENERATOR / 강도 계산과 생성</figcaption>
+        </figure>
+        <figure>
+          <img class="is-mobile-shot" src="assets/km-mobile-vault.png" alt="KeyManage 모바일 볼트 실행 화면">
+          <figcaption>MOBILE / 반응형 볼트 상세</figcaption>
+        </figure>
       </div>
 
       <section class="cs-sec">
@@ -1556,7 +2084,12 @@
       <button class="proj-tab" data-stage="2" data-case="ribs">
         <span class="tab-num">03 / FRAMEWORK</span>
         <span class="tab-name">Custom RIBs</span>
-        <span class="tab-sub">Swift 6 · KMP</span>
+        <span class="tab-sub">Swift · KMP</span>
+      </button>
+      <button class="proj-tab" data-stage="3" data-case="home">
+        <span class="tab-num">04 / NEXT</span>
+        <span class="tab-name">최종 프로젝트</span>
+        <span class="tab-sub">4차 준비 중</span>
       </button>
     </div>
   </nav>
@@ -1581,6 +2114,55 @@
       <div class="grep-splash-ground"></div>
     </div>
     <div class="grep-splash-label">GREP</div>
+  </div>
+
+  <div id="km-float-wrap" class="km-float-wrap" aria-label="KeyManage 볼트 플로팅 체험 카드">
+    <div class="km-demo-card">
+      <div class="km-demo-head">
+        <div class="km-demo-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>VAULT</span>
+        </div>
+        <div class="km-demo-head-r">
+          <span class="km-demo-badge"><i></i>LOCAL</span>
+          <button class="km-demo-min" id="kmFloatClose" type="button" aria-label="체험 카드 접기">−</button>
+        </div>
+      </div>
+      <div>
+        <div class="km-demo-item-k">GitHub / demo@keymanage.local</div>
+        <div class="km-demo-pass">
+          <span id="kmDemoPassText">••••••••••••••••</span>
+          <span class="km-demo-timer" id="kmDemoTimer"></span>
+        </div>
+      </div>
+      <div class="km-demo-actions">
+        <button class="km-demo-btn" id="kmDemoToggle" type="button">SHOW</button>
+        <button class="km-demo-btn" id="kmDemoCopy" type="button">COPY</button>
+        <button class="km-demo-btn primary" id="kmDemoGen" type="button">GENERATE</button>
+      </div>
+      <div class="km-strength-row">
+        <div class="km-strength-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <span class="km-strength-label" id="kmDemoStrength">STRONG / 16</span>
+      </div>
+    </div>
+    <button class="km-float-fab" id="kmFloatOpen" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>VAULT</span>
+    </button>
+  </div>
+
+  <div id="km-launch-splash" class="km-splash" role="presentation" aria-hidden="true">
+    <div class="km-splash-box">
+      <svg class="km-lock-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path class="km-lock-shackle" d="M16 22V15a8 8 0 0 1 16 0v7" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"/>
+        <rect class="km-lock-body" x="11" y="22" width="26" height="19" rx="4" stroke="#0a0a0a" stroke-width="2.5"/>
+        <circle class="km-lock-body" cx="24" cy="31.5" r="2.2" stroke="#0a0a0a" stroke-width="2"/>
+      </svg>
+      <div class="km-splash-status">
+        <span class="km-splash-dot"></span>
+        <span id="km-splash-text">LOCKED</span>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -1633,7 +2215,7 @@
     document.body.classList.toggle('show-dock', show);
   }
 
-  function setSlide(idx) {
+  function setSlide(idx, syncHash = true) {
     currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
     deckTrack.style.transform = `translate3d(0, -${currentSlide * 100}vh, 0)`;
     slides.forEach((s, i) => s.classList.toggle('is-active', i === currentSlide));
@@ -1641,6 +2223,12 @@
     navSlideBtns.forEach((b, i) => b.classList.toggle('is-current', i === currentSlide));
     tensionLine.classList.toggle('visible', currentSlide === 1);
     syncDockVisibility();
+    if (syncHash && isDeckActive()) {
+      const targetHash = `#slide-${currentSlide + 1}`;
+      if (location.hash !== targetHash) {
+        history.replaceState({ name: 'home', slideIdx: currentSlide, stage: activeStage }, '', targetHash);
+      }
+    }
   }
 
   function isDeckActive() {
@@ -1694,14 +2282,23 @@
   }
   kmPills.forEach(p => p.addEventListener('click', () => activateKmAttack(p.dataset.attack)));
 
-  const mediaPills = document.querySelectorAll('.media-pill');
-  const grepShots = document.querySelectorAll('.grep-shot');
+  const mediaPills = document.querySelectorAll('.media-pill:not(.km-media-pill)');
+  const grepShots = document.querySelectorAll('.grep-shot:not(.km-shot)');
 
   function activateGrepShot(key) {
     mediaPills.forEach(p => p.classList.toggle('active', p.dataset.shot === key));
     grepShots.forEach(img => img.classList.toggle('active', img.dataset.shotImg === key));
   }
   mediaPills.forEach(p => p.addEventListener('click', () => activateGrepShot(p.dataset.shot)));
+
+  const kmMediaPills = document.querySelectorAll('.km-media-pill');
+  const kmShots = document.querySelectorAll('.km-shot');
+
+  function activateKmShot(key) {
+    kmMediaPills.forEach(p => p.classList.toggle('active', p.dataset.kmShot === key));
+    kmShots.forEach(img => img.classList.toggle('active', img.dataset.kmShotImg === key));
+  }
+  kmMediaPills.forEach(p => p.addEventListener('click', () => activateKmShot(p.dataset.kmShot)));
 
   // 4. Clean 1-Wheel = 1-Project Navigation
   function setStage(idx) {
@@ -1792,8 +2389,9 @@
     document.body.classList.toggle('deck-mode', isHome);
     document.body.classList.toggle('case-mode', !isHome);
     document.body.classList.toggle('theme-grep', target === 'grep');
+    document.body.classList.toggle('theme-keymanage', target === 'keymanage');
     if (isHome) {
-      if (typeof slideIdx === 'number') setSlide(slideIdx);
+      if (typeof slideIdx === 'number') setSlide(slideIdx, false);
     } else {
       window.scrollTo({ top: 0 });
       const idx = { grep: 0, keymanage: 1, ribs: 2 };
@@ -1804,19 +2402,29 @@
   }
 
   function goHomeSlide(idx) {
-    history.pushState({ name: 'home', slideIdx: idx }, '', `#slide-${idx + 1}`);
+    history.pushState({ name: 'home', slideIdx: idx, stage: activeStage }, '', `#slide-${idx + 1}`);
     renderView('home', idx);
   }
 
   let grepSplashPlayed = false;
+  let kmSplashPlayed = false;
 
   function navigate(name) {
+    if (isDeckActive()) {
+      history.replaceState({ name: 'home', slideIdx: 1, stage: activeStage }, '', '#slide-2');
+    }
     history.pushState({ name }, '', `#case-${name}`);
     if (name === 'grep' && !grepSplashPlayed) {
+      cancelKmSplash();
       grepSplashPlayed = true;
       playGrepSplash(() => renderView(name));
+    } else if (name === 'keymanage' && !kmSplashPlayed) {
+      cancelGrepSplash();
+      kmSplashPlayed = true;
+      playKmSplash(() => renderView(name));
     } else {
       cancelGrepSplash();
+      cancelKmSplash();
       renderView(name);
     }
   }
@@ -1916,8 +2524,58 @@
   }
 
   grepSplashEl?.addEventListener('click', finishGrepSplashNow);
+
+  const kmSplashEl = document.getElementById('km-launch-splash');
+  const kmSplashText = document.getElementById('km-splash-text');
+  let kmSplashTimers = [];
+  let kmSplashFinish = null;
+
+  function cancelKmSplash() {
+    kmSplashTimers.forEach(clearTimeout);
+    kmSplashTimers = [];
+    if (kmSplashEl) kmSplashEl.classList.remove('is-open', 'is-unlocked');
+    if (kmSplashText) kmSplashText.textContent = 'LOCKED';
+    kmSplashFinish = null;
+  }
+
+  function finishKmSplashNow() {
+    const fn = kmSplashFinish;
+    cancelKmSplash();
+    if (fn) fn();
+  }
+
+  function playKmSplash(onDone) {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!kmSplashEl || prefersReduced) {
+      onDone();
+      return;
+    }
+    cancelKmSplash();
+    kmSplashFinish = onDone;
+
+    kmSplashEl.classList.add('is-open');
+    void kmSplashEl.offsetWidth;
+
+    kmSplashTimers.push(setTimeout(() => {
+      kmSplashEl.classList.add('is-unlocked');
+      if (kmSplashText) kmSplashText.textContent = 'UNLOCKED';
+    }, 320));
+
+    kmSplashTimers.push(setTimeout(() => {
+      onDone();
+      kmSplashFinish = null;
+      kmSplashEl.classList.remove('is-open');
+    }, 900));
+
+    kmSplashTimers.push(setTimeout(() => {
+      cancelKmSplash();
+    }, 1100));
+  }
+
+  kmSplashEl?.addEventListener('click', finishKmSplashNow);
   window.addEventListener('keydown', e => {
     if (e.key === 'Escape' && grepSplashFinish) finishGrepSplashNow();
+    if (e.key === 'Escape' && kmSplashFinish) finishKmSplashNow();
   });
 
   // Scroll-driven Mole inside #view-grep
@@ -1968,13 +2626,17 @@
     if (document.body.classList.contains('theme-grep')) updateGrepScrollMole(true);
   }, { passive: true });
 
-  window.addEventListener('popstate', () => {
+  window.addEventListener('popstate', e => {
     cancelGrepSplash();
+    cancelKmSplash();
     const h = location.hash;
     if (h === '#case-ribs') renderView('ribs');
     else if (h === '#case-keymanage') renderView('keymanage');
     else if (h === '#case-grep') renderView('grep');
-    else if (h === '#slide-2') renderView('home', 1);
+    else if (h === '#slide-2') {
+      if (typeof e.state?.stage === 'number') setStage(e.state.stage);
+      renderView('home', 1);
+    }
     else if (h === '#slide-3') renderView('home', 2);
     else renderView('home', 0);
   });
@@ -1984,6 +2646,71 @@
     this.textContent = 'COPIED ✓';
     setTimeout(() => this.textContent = 'COPY', 1500);
   });
+
+  // KeyManage Interactive Mini Vault Card (10s auto-conceal + generator)
+  (function () {
+    const passEl = document.getElementById('kmDemoPassText');
+    const timerEl = document.getElementById('kmDemoTimer');
+    const toggleBtn = document.getElementById('kmDemoToggle');
+    const copyBtn = document.getElementById('kmDemoCopy');
+    const genBtn = document.getElementById('kmDemoGen');
+    const floatWrap = document.getElementById('km-float-wrap');
+    const floatClose = document.getElementById('kmFloatClose');
+    const floatOpen = document.getElementById('kmFloatOpen');
+    if (!passEl || !toggleBtn || !copyBtn || !genBtn) return;
+
+    if (floatWrap && window.matchMedia('(max-width: 640px)').matches) {
+      floatWrap.classList.add('is-collapsed');
+    }
+    floatClose?.addEventListener('click', () => floatWrap?.classList.add('is-collapsed'));
+    floatOpen?.addEventListener('click', () => floatWrap?.classList.remove('is-collapsed'));
+
+    let currentPass = 'Km9!lI1|vX4#qR2@';
+    let revealed = false;
+    let countdown = 0;
+    let tickId = null;
+
+    function hidePass() {
+      revealed = false;
+      countdown = 0;
+      clearInterval(tickId);
+      tickId = null;
+      passEl.textContent = '•'.repeat(currentPass.length);
+      if (timerEl) timerEl.textContent = '';
+      toggleBtn.textContent = 'SHOW';
+    }
+
+    function showPass() {
+      revealed = true;
+      countdown = 10;
+      passEl.textContent = currentPass;
+      if (timerEl) timerEl.textContent = `${countdown}s`;
+      toggleBtn.textContent = 'HIDE';
+      clearInterval(tickId);
+      tickId = setInterval(() => {
+        countdown -= 1;
+        if (countdown <= 0) {
+          hidePass();
+        } else if (timerEl) {
+          timerEl.textContent = `${countdown}s`;
+        }
+      }, 1000);
+    }
+
+    toggleBtn.addEventListener('click', () => (revealed ? hidePass() : showPass()));
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(currentPass);
+      copyBtn.textContent = 'COPIED ✓';
+      setTimeout(() => { copyBtn.textContent = 'COPY'; }, 1400);
+    });
+    genBtn.addEventListener('click', () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*|Il1';
+      let next = '';
+      for (let i = 0; i < 16; i++) next += chars[Math.floor(Math.random() * chars.length)];
+      currentPass = next;
+      showPass();
+    });
+  })();
 
   setStage(0);
   const initHash = location.hash;

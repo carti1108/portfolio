@@ -124,6 +124,29 @@
   .nav-links button.is-current { color: var(--ink); font-weight: 600; }
   .nav-links a:hover, .nav-links button:hover { color: var(--ink); }
 
+  @media (max-width: 640px) {
+    .nav-inner { gap: 8px; padding: 0 16px; }
+    .brand {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-en { display: none; }
+    .nav-links {
+      gap: 12px;
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .nav-links button, .nav-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+  }
+
   .label {
     display: inline-flex;
     align-items: center;
@@ -541,9 +564,10 @@
   .artboard.media-board { padding: 0; background: var(--surface); }
   .grep-shot {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 100%;
+    height: calc(100% - 48px);
     object-fit: cover;
     object-position: top center;
     opacity: 0;
@@ -551,17 +575,22 @@
     pointer-events: none;
     transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
   }
+  .grep-shot[data-shot-img="mobile"] {
+    object-fit: contain;
+    background: var(--surface);
+    padding: 8px 0;
+  }
   .grep-shot.active { opacity: 1; transform: scale(1); pointer-events: auto; }
 
   .media-switcher {
     position: absolute;
-    bottom: 18px;
-    right: 18px;
+    bottom: 8px;
+    right: 12px;
     z-index: 5;
     display: flex;
     gap: 6px;
     background: rgba(0, 0, 0, 0.78);
-    padding: 5px;
+    padding: 4px;
     border-radius: 999px;
   }
   .media-pill { font-size: 11px; letter-spacing: 0.08em; padding: 5px 12px; border-radius: 999px; color: rgba(255,255,255,0.65); }
@@ -583,6 +612,38 @@
     .ribs-node { padding: 14px 10px; }
     .rn-idx { margin-bottom: 10px; }
     .km-big-status { font-size: clamp(34px, 5vw, 64px); margin-bottom: 14px; }
+  }
+
+  @media (max-width: 640px) {
+    .artboard:not(.media-board) {
+      aspect-ratio: auto;
+      min-height: 250px;
+      overflow: visible;
+      padding: 16px;
+      gap: 14px;
+    }
+    .ribs-nodes-row {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .artboard-readout {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding-top: 12px;
+    }
+    .artboard-readout span { font-size: 13px; line-height: 1.55; }
+    .km-spec-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .artboard.media-board {
+      aspect-ratio: 4 / 3;
+    }
+    .media-switcher {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+    }
   }
 
   /* ===== SLIDE 03: QUIET CONTACT (NO DOCK) ===== */
@@ -776,6 +837,28 @@
   .cs-table td { padding: 20px 18px 20px 0; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.6; }
   .cs-table tr:last-child td { border-bottom: none; }
   .cs-table td:first-child { font-weight: 600; width: 24%; }
+
+  @media (max-width: 640px) {
+    .cs-table thead { display: none; }
+    .cs-table, .cs-table tbody, .cs-table tr, .cs-table td {
+      display: block;
+      width: 100%;
+    }
+    .cs-table tr {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cs-table tr:last-child { border-bottom: none; }
+    .cs-table td {
+      padding: 4px 0;
+      border-bottom: none;
+    }
+    .cs-table td:first-child {
+      width: 100%;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+  }
 
   .tradeoff {
     margin-top: 40px;
@@ -1049,7 +1132,7 @@
 
   <header class="nav">
     <div class="nav-inner">
-      <button class="brand" onclick="goHomeSlide(0)">PARK KI-SEOK / 박기석</button>
+      <button class="brand" onclick="goHomeSlide(0)"><span class="brand-en">PARK KI-SEOK / </span>박기석</button>
       <nav class="nav-links">
         <button class="nav-slide-btn is-current" data-go-slide="0">01 INTRO</button>
         <button class="nav-slide-btn" data-go-slide="1">02 WORK</button>
@@ -1096,7 +1179,7 @@
                   모든 코드에 선택 근거를 남깁니다. 구현체가 아닌 인터페이스에 의존하며,
                   <strong>역할 분리와 테스트 가능한 경계</strong>를 설계합니다.
                 </p>
-                <button class="hero-scroll-btn" onclick="setSlide(1)">02 WORK ↓</button>
+                <button class="hero-scroll-btn" onclick="goHomeSlide(1)">02 WORK ↓</button>
               </div>
             </div>
           </div>
@@ -1251,7 +1334,7 @@
                       <div class="reach-key">RESUME</div>
                       <div class="reach-val">4차 프로젝트 이력서 PDF 준비 중</div>
                     </div>
-                    <button class="pill-btn" onclick="setSlide(0)">TOP ↑</button>
+                    <button class="pill-btn" onclick="goHomeSlide(0)">TOP ↑</button>
                   </div>
                 </div>
               </div>

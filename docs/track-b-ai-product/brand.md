@@ -17,11 +17,11 @@ AI Product Engineer
 
 ## 대표 역량 3개
 1. 정책 기반 구현
-   - 근거: AI와 구현하다 보면 요청하지 않은 기능이 붙기 쉽습니다. grep과 KeyManage는 서비스 동작을 정책으로 먼저 정하고 구현해, 처음 정한 범위를 벗어나지 않았습니다.
-2. 모듈화
-   - 근거: grep과 KeyManage를 기능별 모듈로 나눴습니다. 구현체 교체와 확장이 쉽고, KeyManage는 기능별 화면을 Example 앱으로 띄워 확인합니다.
-3. 여러 플랫폼과 코어 하나
-   - 근거: grep은 Swift 코어 하나, KeyManage는 Kotlin 코어 하나를 웹, Windows, macOS, iOS, Android가 공유합니다.
+   - 근거: grep과 KeyManage에서 무엇을 만들지 정책으로 정한 뒤 구현했습니다. AI로 속도를 내면서도 처음 세운 목표에서 벗어나지 않았습니다.
+2. 관심사 분리와 추상화
+   - 근거: grep과 KeyManage의 기능을 나누고 인터페이스로 연결했습니다. 구현체 교체와 확장이 쉽고, KeyManage는 기능별 화면을 Example 앱으로 띄워 확인합니다.
+3. 웹과 데스크톱, 모바일을 아우르는 서비스
+   - 근거: grep과 KeyManage를 웹, Windows, macOS, iOS, Android에서 동작하게 만들었습니다. grep은 Swift, KeyManage는 Kotlin으로 짠 규칙을 다섯 환경이 공유합니다.
 
 ## 말투
 - 부사, 과장, 수식어를 뺍니다.

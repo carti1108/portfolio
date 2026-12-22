@@ -352,7 +352,7 @@
 
   /* ===== STRENGTHS: WORDS FILL WITH SCROLL ===== */
   .strength-line {
-    max-width: 21em;
+    max-width: 22.5em;
     margin: 0 auto;
     font-size: clamp(25px, min(3.3vw, 6vh), 62px);
     font-weight: 400;
@@ -364,6 +364,7 @@
     color: var(--ink);
   }
   .strength-word { opacity: 0.12; }
+  @media (max-width: 640px) { .strength-line br { display: none; } }
   .strength-gauge { position: absolute; left: 50%; bottom: 40px; margin-left: -60px; width: 120px; height: 2px; background: var(--line); }
   .strength-gauge i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
 
@@ -2122,7 +2123,7 @@
         <!-- STRENGTHS -->
         <section class="deck-slide" data-slide="1">
           <div class="wrap slide-anim">
-            <h2 class="strength-line">무엇을 만들지 정책으로 정한 뒤 구현하고, AI로 속도를 내면서도 처음 세운 목표에서 벗어나지 않습니다. 명확한 관심사 분리와 추상화를 중요시하며, 웹과 데스크톱, 모바일을 아우르는 서비스를 만들었습니다.</h2>
+            <h2 class="strength-line">무엇을 만들지 정책으로 정한 뒤 구현하고, AI로 속도를 내면서도 처음 세운 목표에서 벗어나지 않습니다.<br> 명확한 관심사 분리와 추상화를 중요시하며,<br> 웹과 데스크톱, 모바일을 아우르는 서비스를 만들었습니다.</h2>
           </div>
           <div class="strength-gauge" aria-hidden="true"><i></i></div>
         </section>
@@ -2715,14 +2716,17 @@
 
   // 역량 문장을 낱말로 나누고 스크롤한 만큼 순서대로 채운다
   const strengthWords = [...document.querySelectorAll('.strength-line')].flatMap(line => {
-    const words = line.textContent.trim().split(/\s+/).map(text => {
-      const span = document.createElement('span');
-      span.className = 'strength-word';
-      span.textContent = text;
-      return span;
+    const parts = [...line.childNodes].flatMap(node => {
+      if (node.nodeName === 'BR') return [node];
+      return node.textContent.trim().split(/\s+/).map(text => {
+        const span = document.createElement('span');
+        span.className = 'strength-word';
+        span.textContent = text;
+        return span;
+      });
     });
-    line.replaceChildren(...words.flatMap((span, i) => (i ? [' ', span] : [span])));
-    return words;
+    line.replaceChildren(...parts.flatMap((part, i) => (i ? [' ', part] : [part])));
+    return parts.filter(part => part.nodeName !== 'BR');
   });
   const strengthGauge = document.querySelector('.strength-gauge i');
   const strengthStill = window.matchMedia('(prefers-reduced-motion: reduce)');

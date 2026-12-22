@@ -169,7 +169,7 @@
   .view { display: none; }
   .view.active { display: block; }
 
-  /* ===== 3-SLIDE FULL-VIEWPORT DECK ===== */
+  /* ===== 4-SLIDE FULL-VIEWPORT DECK ===== */
   .deck-viewport { position: fixed; inset: 0; overflow: hidden; }
 
   .deck-track {
@@ -189,8 +189,8 @@
     position: relative;
   }
 
-  /* Slide 02 leaves room for dock */
-  .deck-slide[data-slide="1"] {
+  /* WORK leaves room for dock */
+  .deck-slide[data-slide="2"] {
     padding-bottom: calc(var(--dock-h) + 24px);
   }
 
@@ -245,8 +245,8 @@
   .hero-mega-wrap {
     margin: auto 0;
   }
-  /* Keep the headline clear of the page rail */
-  @media (min-width: 1081px) { .hero-mega-wrap { padding-right: 64px; } }
+  /* Keep the headline, stage and contact table clear of the page rail */
+  @media (min-width: 1081px) { .hero-mega-wrap, .stage-grid, .about-body-grid { padding-right: 64px; } }
 
   .mega-line {
     position: relative;
@@ -349,6 +349,23 @@
   }
   .hero-scroll-btn:hover { background: var(--accent-hover); }
   .hero-scroll-btn:hover::after { opacity: 0; }
+
+  /* ===== STRENGTHS: WORDS FILL WITH SCROLL ===== */
+  .strength-line {
+    max-width: 21em;
+    margin: 0 auto;
+    font-size: clamp(25px, min(3.3vw, 6vh), 62px);
+    font-weight: 400;
+    line-height: 1.42;
+    letter-spacing: -0.04em;
+    text-align: center;
+    text-wrap: balance;
+    word-break: keep-all;
+    color: var(--ink);
+  }
+  .strength-word { opacity: 0.12; }
+  .strength-gauge { position: absolute; left: 50%; bottom: 40px; margin-left: -60px; width: 120px; height: 2px; background: var(--line); }
+  .strength-gauge i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
 
   /* ===== SLIDE 02: REDUCED-DENSITY WORK STAGE (ONLY 4 ELEMENTS ON LEFT, QUIET ARTBOARD ON RIGHT) ===== */
   .stage-grid {
@@ -1259,17 +1276,10 @@
   .cs-acc-bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 12px;
     margin-top: 0;
     margin-bottom: 12px;
-  }
-  .cs-acc-meta {
-    font-family: var(--sans);
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--muted);
-    letter-spacing: -0.01em;
   }
   .cs-acc-toggle {
     font-family: var(--sans);
@@ -1408,18 +1418,6 @@
   .tradeoff-tag { display: inline-block; padding: 3px 8px; background: var(--accent-soft); font-family: var(--display); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; margin-bottom: 12px; color: var(--ink); }
   .tradeoff p { font-size: 15.5px; line-height: 1.72; max-width: 62ch; }
 
-  .flow-block {
-    margin-bottom: 40px;
-    padding: 24px 28px;
-    background: #000000;
-    color: #FFFFFF;
-    border-radius: 6px;
-    font-family: var(--code);
-    font-size: 13px;
-    line-height: 1.85;
-    overflow-x: auto;
-  }
-  .flow-block .dim { color: #888888; }
   code { font-family: var(--code); }
 
   .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
@@ -1897,8 +1895,7 @@
   body.theme-grep #view-grep .label::before {
     background: var(--grep-prompt);
   }
-  body.theme-grep #view-grep .tradeoff-tag,
-  body.theme-grep #view-grep .flow-block .dim {
+  body.theme-grep #view-grep .tradeoff-tag {
     color: var(--grep-prompt);
   }
   body.theme-grep .proj-tab.active {
@@ -1909,11 +1906,6 @@
     border-color: var(--line);
     border-left: 3px solid var(--grep-prompt);
   }
-  body.theme-grep #view-grep .flow-block {
-    background: var(--surface);
-    border-color: var(--line);
-  }
-  body.theme-grep #view-grep .flow-block code,
   body.theme-grep #view-grep a {
     color: var(--grep-command);
   }
@@ -2081,8 +2073,8 @@
       <button class="brand" onclick="goHomeSlide(0)">PARK KI-SEOK</button>
       <nav class="nav-links">
         <button class="nav-slide-btn is-current" data-go-slide="0">01 INTRO</button>
-        <button class="nav-slide-btn" data-go-slide="1">02 WORK</button>
-        <button class="nav-slide-btn" data-go-slide="2">03 ABOUT</button>
+        <button class="nav-slide-btn" data-go-slide="2">02 WORK</button>
+        <button class="nav-slide-btn" data-go-slide="3">03 ABOUT</button>
         <a href="https://github.com/carti1108" target="_blank">GITHUB ↗</a>
       </nav>
     </div>
@@ -2090,11 +2082,11 @@
 
   <aside class="page-rail" aria-label="섹션 이동">
     <button class="rail-btn active" data-go-slide="0">01</button>
-    <button class="rail-btn" data-go-slide="1">02</button>
-    <button class="rail-btn" data-go-slide="2">03</button>
+    <button class="rail-btn" data-go-slide="2">02</button>
+    <button class="rail-btn" data-go-slide="3">03</button>
   </aside>
 
-  <!-- ==================== HOME: 3-PAGE DECK ==================== -->
+  <!-- ==================== HOME: 4-PAGE DECK ==================== -->
   <div id="view-home" class="view active">
     <div class="deck-viewport">
       <div class="deck-track" id="deckTrack">
@@ -2121,14 +2113,22 @@
                   <strong>박기석</strong>
                   Software / Mobile / iOS Engineer
                 </div>
-                <button class="hero-scroll-btn" onclick="goHomeSlide(1)">02 WORK ↓</button>
+                <button class="hero-scroll-btn" onclick="goHomeSlide(1)">NEXT ↓</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- SLIDE 02: REDUCED-DENSITY WORK STAGE -->
+        <!-- STRENGTHS -->
         <section class="deck-slide" data-slide="1">
+          <div class="wrap slide-anim">
+            <h2 class="strength-line">무엇을 만들지 정책으로 정한 뒤 구현하고, AI로 속도를 내면서도 처음 세운 목표에서 벗어나지 않습니다. 명확한 관심사 분리와 추상화를 중요시하며, 웹과 데스크톱, 모바일을 아우르는 서비스를 만들었습니다.</h2>
+          </div>
+          <div class="strength-gauge" aria-hidden="true"><i></i></div>
+        </section>
+
+        <!-- SLIDE 02: REDUCED-DENSITY WORK STAGE -->
+        <section class="deck-slide" data-slide="2">
           <div class="wrap slide-anim">
             <div class="stage-grid">
               <!-- PANEL 0: grep -->
@@ -2185,7 +2185,7 @@
                     </p>
                   </div>
                   <div class="stage-actions">
-                    <button class="cta-subtle" onclick="goHomeSlide(2)">03 ABOUT ↓</button>
+                    <button class="cta-subtle" onclick="goHomeSlide(3)">03 ABOUT ↓</button>
                   </div>
                 </div>
 
@@ -2206,7 +2206,7 @@
         </section>
 
         <!-- SLIDE 03: ABOUT & CONTACT (NO DOCK) -->
-        <section class="deck-slide" data-slide="2">
+        <section class="deck-slide" data-slide="3">
           <div class="wrap slide-anim">
             <div class="about-shell">
               <div class="about-header">
@@ -2282,7 +2282,7 @@
     <div class="read-wrap case-wrap">
       <div id="km-sec-overview" class="cs-overview-anchor">
         <div class="cs-top-bar">
-          <button class="pill-btn" onclick="goHomeSlide(1)">← BACK TO WORK</button>
+          <button class="pill-btn" onclick="goHomeSlide(2)">← BACK TO WORK</button>
           <span style="font-size:12px;color:var(--muted);">DETAIL 02 / 02</span>
         </div>
         <span class="label">ZERO-KNOWLEDGE E2EE</span>
@@ -2313,7 +2313,6 @@
         <div class="cs-sec-head"><span class="label">핵심 작업</span></div>
         <div class="cs-sec-body">
           <div class="cs-acc-bar">
-            <span class="cs-acc-meta">제목을 누르면 문제, 해결, 결과가 펼쳐집니다</span>
             <button class="cs-acc-toggle" type="button" data-acc-toggle="km-acc">전체 펼치기</button>
           </div>
           <div class="cs-case-list" id="km-acc">
@@ -2412,7 +2411,7 @@
 
       <div class="cs-next">
         <button class="pill-btn" onclick="navigate('grep')">← PREV: GREP</button>
-        <button class="cta-underline" onclick="goHomeSlide(2)">03 ABOUT →</button>
+        <button class="cta-underline" onclick="goHomeSlide(3)">03 ABOUT →</button>
       </div>
     </div>
   </div>
@@ -2437,7 +2436,7 @@
     <div class="read-wrap case-wrap">
       <div id="grep-sec-overview" class="cs-overview-anchor">
         <div class="cs-top-bar">
-          <button class="pill-btn" onclick="goHomeSlide(1)">← BACK TO WORK</button>
+          <button class="pill-btn" onclick="goHomeSlide(2)">← BACK TO WORK</button>
           <span style="font-size:12px;color:var(--muted);">DETAIL 01 / 02</span>
         </div>
         <span class="label">AI ARCHIVING &amp; SEARCH</span>
@@ -2459,16 +2458,8 @@
         <div class="cs-sec-head"><span class="label">배경</span></div>
         <div class="cs-sec-body">
           <p class="cs-prose">
-            AI에게 일을 맡길 때 저장해 둔 자료를 쓰고 싶어도, 링크와 캡처가 여러 앱에 흩어져 있어 모으기 어렵습니다. 그렙은 한 줄 명령으로 자료를 찾고 골라 AI에 붙여 넣을 글로 복사합니다. 웹, Windows, macOS, iOS, Android에서 같은 명령이 같은 결과를 내도록 Swift 코어 하나를 함께 씁니다.
+            AI에게 일을 맡길 때 저장해 둔 자료를 쓰고 싶어도, 링크와 캡처가 여러 앱에 흩어져 있어 모으기 어렵습니다. 그렙은 한 줄 명령으로 자료를 찾고 골라 AI에 붙여 넣을 글로 복사합니다.
           </p>
-          <div class="flow-block" style="margin-top:20px;">
-            <div><span class="dim">그렙 ~ $</span> 찾기 결제</div>
-            <div>  131  결제위젯 연동 가이드         <span class="dim">docs.tosspayments.com   2일 전</span></div>
-            <div>   97  PG사 수수료 비교 정리.pdf    <span class="dim">PDF                     2주 전</span></div>
-            <br>
-            <div><span class="dim">그렙 ~ $</span> 고르기 131 97 &nbsp;&nbsp;✓ 선택 2건</div>
-            <div><span class="dim">그렙 ~ $</span> 넘기기 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✓ 복사됨  2건 / 1,240자</div>
-          </div>
         </div>
       </section>
 
@@ -2476,7 +2467,6 @@
         <div class="cs-sec-head"><span class="label">핵심 작업</span></div>
         <div class="cs-sec-body">
           <div class="cs-acc-bar">
-            <span class="cs-acc-meta">제목을 누르면 문제, 해결, 결과가 펼쳐집니다</span>
             <button class="cs-acc-toggle" type="button" data-acc-toggle="grep-acc">전체 펼치기</button>
           </div>
           <div class="cs-case-list" id="grep-acc">
@@ -2525,7 +2515,7 @@
               <div class="cs-case-body">
                 <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">글자 검색이 0건이면 뜻이 가까운 문서를 찾는 의미 검색으로 넘어갑니다. 의미 검색은 어떤 검색어에든 가장 가까운 문서를 돌려줘, 상관없는 검색어에도 결과가 떴습니다.</p></div>
                 <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">데모 자료 32건에 관련 검색어 14개와 무관 검색어 12개를 넣고 거리를 두 차례 쟀습니다. 관련은 0.209 ~ 0.329, 무관은 0.334 ~ 0.456에 모여, 거리 0.35 이하만 보여 주기로 했습니다. 1위와 4위의 차이를 보는 방식은 관련 검색어까지 걸러내 쓰지 않았습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">관련 검색어 14개는 모두 맞는 자료를 찾았고, 무관 검색어는 12개 중 11개를 걸렀습니다. 자료가 늘면 기준을 다시 재야 합니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">관련 검색어 14개는 모두 맞는 자료를 찾았고, 무관 검색어에 결과가 뜨는 경우는 12개에서 1개로 줄었습니다. 자료가 늘면 기준을 다시 재야 합니다.</p></div>
               </div>
             </details>
             <details id="grep-case-5" class="cs-case-item">
@@ -2553,8 +2543,8 @@
               <div class="cs-metric-label">관련 검색어로 맞는 자료를 찾은 수</div>
             </div>
             <div class="cs-metric-box">
-              <div class="cs-metric-num">11 / 12</div>
-              <div class="cs-metric-label">상관없는 검색어를 걸러낸 수</div>
+              <div class="cs-metric-num">12 → 1</div>
+              <div class="cs-metric-label">상관없는 검색어에 결과가 뜬 수. 거리 기준이 없을 때와 있을 때</div>
             </div>
             <div class="cs-metric-box">
               <div class="cs-metric-num">5 OS</div>
@@ -2574,7 +2564,7 @@
       </section>
 
       <div class="cs-next">
-        <button class="pill-btn" onclick="goHomeSlide(1)">← BACK TO WORK</button>
+        <button class="pill-btn" onclick="goHomeSlide(2)">← BACK TO WORK</button>
         <button class="cta-underline" onclick="navigate('keymanage')">NEXT: KEYMANAGE →</button>
       </div>
     </div>
@@ -2723,23 +2713,81 @@
   const stageTabs = document.querySelectorAll('.proj-tab');
   const stagePanels = document.querySelectorAll('.stage-panel');
 
+  // 역량 문장을 낱말로 나누고 스크롤한 만큼 순서대로 채운다
+  const strengthWords = [...document.querySelectorAll('.strength-line')].flatMap(line => {
+    const words = line.textContent.trim().split(/\s+/).map(text => {
+      const span = document.createElement('span');
+      span.className = 'strength-word';
+      span.textContent = text;
+      return span;
+    });
+    line.replaceChildren(...words.flatMap((span, i) => (i ? [' ', span] : [span])));
+    return words;
+  });
+  const strengthGauge = document.querySelector('.strength-gauge i');
+  const strengthStill = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const STRENGTH_DISTANCE = 720;   // 다 채우는 데 필요한 스크롤 px
+  const STRENGTH_SOFT_EDGE = 4;    // 동시에 진해지는 낱말 수
+  const STRENGTH_DIM = 0.12;
+  let strengthTarget = 0;
+  let strengthShown = 0;
+  let strengthFrame = 0;
+
+  function paintStrength() {
+    const head = strengthShown * (strengthWords.length + STRENGTH_SOFT_EDGE);
+    strengthWords.forEach((word, i) => {
+      const fill = Math.max(0, Math.min(1, (head - i) / STRENGTH_SOFT_EDGE));
+      word.style.opacity = STRENGTH_DIM + (1 - STRENGTH_DIM) * fill;
+    });
+    strengthGauge.style.transform = `scaleX(${strengthShown})`;
+  }
+
+  function followStrength() {
+    const gap = strengthTarget - strengthShown;
+    strengthShown = Math.abs(gap) < 0.002 ? strengthTarget : strengthShown + gap * 0.16;
+    paintStrength();
+    strengthFrame = strengthShown === strengthTarget ? 0 : requestAnimationFrame(followStrength);
+  }
+
+  function setStrength(value, jump = false) {
+    strengthTarget = strengthStill.matches ? 1 : Math.max(0, Math.min(1, value));
+    if (jump) strengthShown = strengthTarget;
+    if (!strengthFrame) strengthFrame = requestAnimationFrame(followStrength);
+  }
+
+  // 채울 곳이 남아 있으면 채우고 true, 다 찼으면 false를 돌려 슬라이드를 넘기게 한다
+  function scrollStrength(delta) {
+    if (currentSlide !== STRENGTH_SLIDE) return false;
+    if (delta > 0 ? strengthTarget >= 1 : strengthTarget <= 0) return false;
+    if (strengthStill.matches) return false;
+    setStrength(strengthTarget + delta / STRENGTH_DISTANCE);
+    return true;
+  }
+
+  const STRENGTH_SLIDE = 1;
+  const WORK_SLIDE = 2;
+  const ABOUT_SLIDE = 3;
+  // 역량 화면은 메뉴에서 INTRO에 이어지는 부분으로 본다
+  const navIndexOf = slide => Math.max(0, slide - 1);
   let currentSlide = 0;
   let activeStage = 0;
   let activeSubStep = 0;
   let wheelLocked = false;
 
   function syncDockVisibility() {
-    const show = !isDeckActive() || currentSlide === 1;
+    const show = !isDeckActive() || currentSlide === WORK_SLIDE;
     document.body.classList.toggle('show-dock', show);
   }
 
   function setSlide(idx, syncHash = true) {
+    const from = currentSlide;
     currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
+    if (currentSlide === STRENGTH_SLIDE && from !== STRENGTH_SLIDE) setStrength(from > STRENGTH_SLIDE ? 1 : 0, true);
     deckTrack.style.transform = `translate3d(0, -${currentSlide * 100}vh, 0)`;
     slides.forEach((s, i) => s.classList.toggle('is-active', i === currentSlide));
-    railBtns.forEach((b, i) => b.classList.toggle('active', i === currentSlide));
-    navSlideBtns.forEach((b, i) => b.classList.toggle('is-current', i === currentSlide));
-    tensionLine.classList.toggle('visible', currentSlide === 1);
+    railBtns.forEach((b, i) => b.classList.toggle('active', i === navIndexOf(currentSlide)));
+    navSlideBtns.forEach((b, i) => b.classList.toggle('is-current', i === navIndexOf(currentSlide)));
+    tensionLine.classList.toggle('visible', currentSlide === WORK_SLIDE);
     syncDockVisibility();
     if (syncHash && isDeckActive()) {
       const targetHash = `#slide-${currentSlide + 1}`;
@@ -2811,11 +2859,11 @@
     });
     stagePanels.forEach((p, i) => p.classList.toggle('active', i === activeStage));
     const overall = (activeStage + 1) / stageTabs.length;
-    tensionLine.style.transform = `scaleX(${currentSlide === 1 ? overall : 0})`;
+    tensionLine.style.transform = `scaleX(${currentSlide === WORK_SLIDE ? overall : 0})`;
   }
 
   function stepDeck(dir) {
-    if (currentSlide === 1) {
+    if (currentSlide === WORK_SLIDE) {
       if (dir > 0 && activeStage < stageTabs.length - 1) {
         stageGridEl.classList.remove('dir-up');
         setStage(activeStage + 1);
@@ -2829,8 +2877,8 @@
     }
     const next = Math.max(0, Math.min(slides.length - 1, currentSlide + dir));
     if (next !== currentSlide) {
-      if (currentSlide === 0 && next === 1) setStage(0);
-      if (currentSlide === 2 && next === 1) setStage(stageTabs.length - 1);
+      if (currentSlide < WORK_SLIDE && next === WORK_SLIDE) setStage(0);
+      if (currentSlide === ABOUT_SLIDE && next === WORK_SLIDE) setStage(stageTabs.length - 1);
       setSlide(next);
       return 'slide';
     }
@@ -2839,6 +2887,18 @@
 
   window.addEventListener('wheel', e => {
     if (!isDeckActive()) return;
+    if (currentSlide === STRENGTH_SLIDE && !wheelLocked) {
+      const px = e.deltaY * (e.deltaMode === 1 ? 32 : 1);
+      if (scrollStrength(px)) {
+        e.preventDefault();
+        // 끝에 닿은 스크롤의 관성으로 바로 넘어가지 않게 잠깐 멈춘다
+        if (strengthTarget === 0 || strengthTarget === 1) {
+          wheelLocked = true;
+          setTimeout(() => { wheelLocked = false; }, 450);
+        }
+        return;
+      }
+    }
     if (Math.abs(e.deltaY) < 12) return;
     e.preventDefault();
     if (wheelLocked) return;
@@ -2849,16 +2909,38 @@
 
   window.addEventListener('keydown', e => {
     if (!isDeckActive()) return;
-    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); stepDeck(1); }
-    else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); stepDeck(-1); }
-    else if (e.key === 'ArrowRight') { setSlide(1); setStage(activeStage + 1); }
-    else if (e.key === 'ArrowLeft') { setSlide(1); setStage(activeStage - 1); }
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); if (!scrollStrength(STRENGTH_DISTANCE / 3)) stepDeck(1); }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); if (!scrollStrength(-STRENGTH_DISTANCE / 3)) stepDeck(-1); }
+    else if (e.key === 'ArrowRight') { setSlide(WORK_SLIDE); setStage(activeStage + 1); }
+    else if (e.key === 'ArrowLeft') { setSlide(WORK_SLIDE); setStage(activeStage - 1); }
   });
+
+  // 휴대폰에서는 손가락으로 민 만큼 채운다
+  const STRENGTH_SWIPE = 48;
+  let strengthTouchY = 0;
+  let strengthTouchStart = null;
+  const strengthEl = slides[STRENGTH_SLIDE];
+  strengthEl.addEventListener('touchstart', e => {
+    strengthTouchY = e.touches[0].clientY;
+    // 이미 끝에 닿은 채 시작한 손짓만 슬라이드를 넘긴다
+    strengthTouchStart = strengthTarget === 0 || strengthTarget === 1 ? strengthTouchY : null;
+  }, { passive: true });
+  strengthEl.addEventListener('touchmove', e => {
+    const y = e.touches[0].clientY;
+    const moved = scrollStrength((strengthTouchY - y) * 1.6);
+    strengthTouchY = y;
+    if (moved) strengthTouchStart = null;
+    const swipe = strengthTouchStart === null ? 0 : strengthTouchStart - y;
+    if (Math.abs(swipe) > STRENGTH_SWIPE) {
+      strengthTouchStart = null;
+      stepDeck(Math.sign(swipe));
+    }
+  }, { passive: true });
 
   stageTabs.forEach((t, i) => t.addEventListener('click', () => {
     if (isDeckActive()) {
       setStage(i);
-      setSlide(1);
+      setSlide(WORK_SLIDE);
       return;
     }
     const tc = t.dataset.case;
@@ -2897,7 +2979,7 @@
     document.body.classList.toggle('case-mode', !isHome);
     document.body.classList.toggle('theme-grep', target === 'grep');
     document.body.classList.toggle('theme-keymanage', target === 'keymanage');
-    const navIdx = isHome ? currentSlide : 1;
+    const navIdx = navIndexOf(isHome ? currentSlide : WORK_SLIDE);
     navSlideBtns.forEach((b, i) => b.classList.toggle('is-current', i === navIdx));
     stageTabs.forEach(t => {
       if (t.dataset.case === 'home') {
@@ -2926,7 +3008,7 @@
 
   function navigate(name) {
     if (isDeckActive()) {
-      history.replaceState({ name: 'home', slideIdx: 1, stage: activeStage }, '', '#slide-2');
+      history.replaceState({ name: 'home', slideIdx: WORK_SLIDE, stage: activeStage }, '', `#slide-${WORK_SLIDE + 1}`);
     }
     history.pushState({ name }, '', `#case-${name}`);
     if (name === 'grep' && !grepSplashPlayed) {
@@ -3141,18 +3223,18 @@
     if (document.body.classList.contains('theme-grep')) updateGrepScrollMole(true);
   }, { passive: true });
 
+  const slideFromHash = hash => Math.max(0, Number(hash.match(/^#slide-(\d)$/)?.[1] ?? 1) - 1);
+
   window.addEventListener('popstate', e => {
     cancelGrepSplash();
     cancelKmSplash();
     const h = location.hash;
     if (h === '#case-keymanage') renderView('keymanage');
     else if (h === '#case-grep') renderView('grep');
-    else if (h === '#slide-2') {
+    else {
       if (typeof e.state?.stage === 'number') setStage(e.state.stage);
-      renderView('home', 1);
+      renderView('home', slideFromHash(h));
     }
-    else if (h === '#slide-3') renderView('home', 2);
-    else renderView('home', 0);
   });
 
   document.getElementById('copyEmailBtn')?.addEventListener('click', function () {
@@ -3425,9 +3507,7 @@
   const initHash = location.hash;
   if (initHash === '#case-keymanage') renderView('keymanage');
   else if (initHash === '#case-grep') renderView('grep');
-  else if (initHash === '#slide-2') renderView('home', 1);
-  else if (initHash === '#slide-3') renderView('home', 2);
-  else renderView('home', 0);
+  else renderView('home', slideFromHash(initHash));
 </script>
 </body>
 </html>

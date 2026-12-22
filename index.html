@@ -3469,7 +3469,9 @@
     const floatOpen = document.getElementById('kmFloatOpen');
     if (!passEl || !toggleBtn || !copyBtn || !genBtn) return;
 
-    floatWrap?.classList.add('is-collapsed');
+    // 목차가 옆에 붙는 데스크톱 폭에서는 펼친 채로, 좁은 화면에서는 본문을 가리지 않게 접은 채로 시작
+    const startsOpen = window.matchMedia('(min-width: 1200px)').matches;
+    floatWrap?.classList.toggle('is-collapsed', !startsOpen);
     floatClose?.addEventListener('click', () => floatWrap?.classList.add('is-collapsed'));
     floatOpen?.addEventListener('click', () => floatWrap?.classList.remove('is-collapsed'));
 

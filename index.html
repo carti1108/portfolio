@@ -369,48 +369,38 @@
   .strength-gauge i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
 
   /* ===== SLIDE 02: REDUCED-DENSITY WORK STAGE (ONLY 4 ELEMENTS ON LEFT, QUIET ARTBOARD ON RIGHT) ===== */
-  .stage-grid {
-    display: grid;
+  .stage-grid { display: grid; align-items: center; position: relative; }
+  .stage-burn { position: absolute; z-index: 3; border-radius: 6px; pointer-events: none; }
+
+  .stage-panel {
+    display: none;
+    grid-area: 1 / 1;
+    min-width: 0;
     grid-template-columns: 0.76fr 1.44fr;
     gap: clamp(32px, 5.5vw, 96px);
     align-items: center;
   }
+  .stage-panel.active,
+  .stage-panel.leaving { display: grid; }
+  .stage-panel.leaving { pointer-events: none; }
 
-  @media (max-width: 780px) { .stage-grid { grid-template-columns: 1fr; gap: 28px; } }
-
-  .stage-panel { display: none; }
-  .stage-panel.active { display: contents; }
-
-  .stage-left {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(28px, 4.2vh, 48px);
-    animation: enterFromBottom 0.65s var(--ease) both;
-    will-change: transform, opacity;
-  }
-
-  .stage-right {
-    animation: enterFromBottom 0.72s var(--ease) 0.04s both;
-    will-change: transform, opacity;
-  }
-
-  .stage-grid.dir-up .stage-left,
-  .stage-grid.dir-up .stage-right { animation-name: enterFromTop; }
-
-  @keyframes enterFromBottom {
-    from { opacity: 0; transform: translate3d(0, 24px, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-  @keyframes enterFromTop {
-    from { opacity: 0; transform: translate3d(0, -24px, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
+  @media (max-width: 780px) { .stage-panel { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 
   .stage-title-block {
     display: flex;
     flex-direction: column;
     gap: 18px;
   }
+
+  .stage-count {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .stage-count span { color: var(--muted); font-weight: 400; }
 
   .stage-title {
     font-family: var(--display);
@@ -869,6 +859,12 @@
     padding-bottom: calc(var(--dock-h) + 96px);
   }
 
+  /* 상세의 라벨과 버튼은 읽는 화면에 맞춰 공통 크기보다 크게 쓴다 */
+  .case-wrap .label,
+  .case-wrap .pill-btn,
+  .case-wrap .cta-underline,
+  .cs-top-bar > span { font-size: 13px; }
+
   .cs-top-bar {
     padding-bottom: 36px;
     display: flex;
@@ -903,8 +899,8 @@
   }
   @media (max-width: 720px) { .meta-strip { grid-template-columns: repeat(2, 1fr); } }
   .meta-cell { padding: 18px 14px 18px 0; min-width: 0; }
-  .meta-k { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 4px; }
-  .meta-v { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .meta-k { font-size: 13px; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 4px; }
+  .meta-v { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
 
   .cs-hero-media { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 24px; }
   .cs-hero-media img { width: 100%; height: auto; display: block; }
@@ -914,7 +910,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 13px;
+    font-size: 15px;
     color: var(--muted);
     margin: -34px 0 28px;
   }
@@ -1006,7 +1002,7 @@
   }
   body.theme-grep .cs-metric-num { color: #7fe0a3; }
   .cs-metric-label {
-    font-size: 13.5px;
+    font-size: 16px;
     line-height: 1.5;
     color: var(--muted);
     word-break: keep-all;
@@ -1141,18 +1137,18 @@
       position: fixed;
       top: calc(var(--nav-h) + 56px);
       left: calc(max(0px, 50% - var(--detail-max) / 2) + var(--gut));
-      width: 152px;
+      width: 184px;
       z-index: 40;
     }
     .case-wrap {
-      padding-left: calc(var(--gut) + 188px);
+      padding-left: calc(var(--gut) + 224px);
       max-width: var(--detail-max);
       margin-inline: auto;
     }
   }
   .cs-toc-head {
     font-family: var(--display);
-    font-size: 10.5px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.12em;
     color: var(--muted);
@@ -1165,7 +1161,7 @@
   }
   .cs-toc-link {
     font-family: var(--sans);
-    font-size: 12.5px;
+    font-size: 15px;
     line-height: 1.45;
     color: var(--muted);
     text-align: left;
@@ -1185,7 +1181,7 @@
     padding-left: 15px;
   }
   .cs-toc-link.is-sub {
-    font-size: 11.5px;
+    font-size: 14px;
     padding: 5px 0 5px 20px;
     color: var(--muted);
   }
@@ -1230,7 +1226,7 @@
   }
 
   .cs-prose {
-    font-size: 15.5px;
+    font-size: 18px;
     line-height: 1.76;
     color: var(--ink);
     max-width: none;
@@ -1284,13 +1280,13 @@
   }
   .cs-acc-toggle {
     font-family: var(--sans);
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--ink);
     background: transparent;
     border: 1px solid var(--line);
     border-radius: 999px;
-    padding: 5px 13px;
+    padding: 8px 16px;
     cursor: pointer;
     transition: border-color 0.18s ease, background 0.18s ease;
   }
@@ -1327,13 +1323,13 @@
   }
   .cs-case-num {
     font-family: var(--code);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--muted);
     min-width: 20px;
   }
   .cs-case-title {
-    font-size: 15px;
+    font-size: 19px;
     font-weight: 600;
     color: var(--ink);
     letter-spacing: -0.02em;
@@ -1342,7 +1338,7 @@
   }
   .cs-case-caret {
     font-family: var(--code);
-    font-size: 16px;
+    font-size: 20px;
     line-height: 1;
     color: var(--muted);
     transition: transform 0.18s ease, color 0.18s ease;
@@ -1365,17 +1361,19 @@
     align-items: baseline;
   }
   .cs-case-k {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--muted);
   }
   .cs-case-v {
-    font-size: 14px;
+    font-size: 17px;
     line-height: 1.7;
     color: var(--ink);
     word-break: keep-all;
   }
   @media (max-width: 640px) {
+    .cs-prose { font-size: 17px; }
+    .cs-case-title { font-size: 18px; }
     summary.cs-case-summary { padding: 14px 15px; }
     .cs-case-body { padding: 12px 15px 15px; }
     .cs-case-row { grid-template-columns: 1fr; gap: 3px; }
@@ -2136,6 +2134,7 @@
               <div class="stage-panel active" data-panel="0">
                 <div class="stage-left">
                   <div class="stage-title-block">
+                    <p class="stage-count">PROJECT 01 <span>/ 03</span></p>
                     <h2 class="stage-title">grep</h2>
                     <p class="stage-desc">
                       저장 자료를 자연어·파이프 명령으로 검색해 AI 도구용 텍스트로 복사하는 아카이빙 서비스.
@@ -2158,6 +2157,7 @@
               <div class="stage-panel" data-panel="1">
                 <div class="stage-left">
                   <div class="stage-title-block">
+                    <p class="stage-count">PROJECT 02 <span>/ 03</span></p>
                     <h2 class="stage-title">KeyManage</h2>
                     <p class="stage-desc">
                       키 유도와 암·복호화를 클라이언트 내부로 제한한 멀티 플랫폼 영지식 비밀번호 관리자.
@@ -2180,6 +2180,7 @@
               <div class="stage-panel" data-panel="2">
                 <div class="stage-left">
                   <div class="stage-title-block">
+                    <p class="stage-count">PROJECT 03 <span>/ 03</span></p>
                     <h2 class="stage-title">최종 프로젝트</h2>
                     <p class="stage-desc">
                       4차 프로젝트에서 채울 예정인 자리입니다. 역량 매트릭스의 부족한 항목을 실배포와 사용자 검증으로 보완합니다.
@@ -2284,7 +2285,7 @@
       <div id="km-sec-overview" class="cs-overview-anchor">
         <div class="cs-top-bar">
           <button class="pill-btn" onclick="goHomeSlide(2)">← BACK TO WORK</button>
-          <span style="font-size:12px;color:var(--muted);">DETAIL 02 / 02</span>
+          <span style="font-size:13px;color:var(--muted);">DETAIL 02 / 02</span>
         </div>
         <span class="label">ZERO-KNOWLEDGE E2EE</span>
         <h1 class="cs-title">KeyManage</h1>
@@ -2438,7 +2439,7 @@
       <div id="grep-sec-overview" class="cs-overview-anchor">
         <div class="cs-top-bar">
           <button class="pill-btn" onclick="goHomeSlide(2)">← BACK TO WORK</button>
-          <span style="font-size:12px;color:var(--muted);">DETAIL 01 / 02</span>
+          <span style="font-size:13px;color:var(--muted);">DETAIL 01 / 02</span>
         </div>
         <span class="label">AI ARCHIVING &amp; SEARCH</span>
         <h1 class="cs-title">grep</h1>
@@ -2786,6 +2787,7 @@
   function setSlide(idx, syncHash = true) {
     const from = currentSlide;
     currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
+    if (currentSlide !== WORK_SLIDE) endTurn();
     if (currentSlide === STRENGTH_SLIDE && from !== STRENGTH_SLIDE) setStrength(from > STRENGTH_SLIDE ? 1 : 0, true);
     deckTrack.style.transform = `translate3d(0, -${currentSlide * 100}vh, 0)`;
     slides.forEach((s, i) => s.classList.toggle('is-active', i === currentSlide));
@@ -2855,26 +2857,202 @@
   kmPills.forEach(p => p.addEventListener('click', () => activateKmAttack(p.dataset.attack)));
 
   // 4. Clean 1-Wheel = 1-Project Navigation
-  function setStage(idx) {
+  // 시연이 바뀔 때 앞 화면이 타들어 가며 새 화면이 드러난다
+  // GL Transitions의 BurnThrough를 바탕으로 고쳤다. 원작 liubailin2020, MIT License
+  // https://github.com/gl-transitions/gl-transitions/blob/master/transitions/BurnThrough.glsl
+  const BURN_MS = 1500;
+  const BURN_MAX_WIDTH = 1280;    // 그래픽 부담을 줄이는 그림 폭 한도
+  const BURN_VERTEX = 'attribute vec2 a; varying vec2 v; void main() { v = a * .5 + .5; gl_Position = vec4(a, 0., 1.); }';
+  const BURN_FRAGMENT = `
+    precision highp float;
+    varying vec2 v;
+    uniform sampler2D picture;
+    uniform float time, aspect, seed, pictureIsNew;
+    uniform vec3 accent;
+    float hash(vec2 p) { vec3 k = fract(p.xyx * .1031); k += dot(k, k.yzx + 33.33); return fract((k.x + k.y) * k.z); }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+      return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+    }
+    float fbm(vec2 p) {
+      float sum = 0., size = .5;
+      for (int i = 0; i < 4; i++) { sum += size * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.1; size *= .5; }
+      return sum;
+    }
+    void main() {
+      float fuel = fbm(vec2(v.x * aspect, v.y) * 3.2 + seed);
+      float heat = mix(.06, .92, time);
+      float unburnt = smoothstep(heat, heat + .045, fuel);
+      float char = smoothstep(heat + .02, heat + .13, fuel);
+      float edge = (1. - unburnt) * unburnt * 4.;
+      vec4 image = texture2D(picture, v);
+      vec4 old = pictureIsNew > .5 ? vec4(0., 0., 0., unburnt * (1. - char) * .85) : vec4(image.rgb * mix(.12, 1., char), 1.) * unburnt;
+      vec4 color = pictureIsNew > .5 ? image * (1. - unburnt) + old * unburnt : old;
+      gl_FragColor = vec4(color.rgb * (1. - edge) + accent * edge, max(color.a, edge));
+    }`;
+  let burnStage = null;
+  let burnFrame = 0;
+
+  function openBurnStage() {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'stage-burn';
+    canvas.setAttribute('aria-hidden', 'true');
+    const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+    if (!gl) return null;
+    const program = gl.createProgram();
+    [[gl.VERTEX_SHADER, BURN_VERTEX], [gl.FRAGMENT_SHADER, BURN_FRAGMENT]].forEach(([type, source]) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+    });
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(gl.getAttribLocation(program, 'a'), 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]
+      .forEach(([key, value]) => gl.texParameteri(gl.TEXTURE_2D, key, value));
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    const at = name => gl.getUniformLocation(program, name);
+    return { canvas, gl, at };
+  }
+
+  // 첫 전환에서 멈칫하지 않게 화면이 뜬 뒤 미리 준비한다
+  window.addEventListener('load', () => setTimeout(() => {
+    if (burnStage || strengthStill.matches) return;
+    burnStage = openBurnStage();
+    burnStage?.gl.drawArrays(burnStage.gl.TRIANGLES, 0, 3);
+  }, 600));
+
+  // 타는 가장자리는 팔레트의 포인트 색을 쓴다
+  function accentColor() {
+    const hex = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    return [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  }
+
+  function stopBurn() {
+    cancelAnimationFrame(burnFrame);
+    burnStage?.canvas.remove();
+    stagePanels.forEach(p => { p.querySelector('.artboard').style.opacity = ''; });
+  }
+
+  // 영상이 있는 쪽만 그림으로 그리고 나머지는 아래의 실제 화면을 비춘다. 그릴 수 없으면 false
+  function burnThrough(oldBoard, newBoard) {
+    const oldVideo = oldBoard.querySelector('video');
+    const video = oldVideo || newBoard.querySelector('video');
+    if (!video || video.readyState < 2) return false;
+    burnStage = burnStage && !burnStage.gl.isContextLost() ? burnStage : openBurnStage();
+    if (!burnStage) return false;
+    const { canvas, gl, at } = burnStage;
+    const box = newBoard.getBoundingClientRect();
+    const grid = stageGridEl.getBoundingClientRect();
+    const scale = Math.min(window.devicePixelRatio || 1, BURN_MAX_WIDTH / box.width);
+    canvas.width = Math.round(box.width * scale);
+    canvas.height = Math.round(box.height * scale);
+    Object.assign(canvas.style, {
+      left: `${box.left - grid.left}px`, top: `${box.top - grid.top}px`,
+      width: `${box.width}px`, height: `${box.height}px`
+    });
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform1f(at('aspect'), box.width / box.height);
+    gl.uniform1f(at('seed'), 3 + activeStage * 11);
+    gl.uniform3fv(at('accent'), accentColor());
+    gl.uniform1f(at('pictureIsNew'), oldVideo ? 0 : 1);
+    const draw = time => {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+      gl.uniform1f(at('time'), time);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    try { draw(0); } catch { return false; }
+    stageGridEl.append(canvas);
+    (oldVideo ? oldBoard : newBoard).style.opacity = 0;
+    const started = performance.now();
+    const step = now => {
+      const time = Math.min(1, Math.max(0, now - started) / BURN_MS);
+      draw(time);
+      if (time < 1) burnFrame = requestAnimationFrame(step);
+    };
+    burnFrame = requestAnimationFrame(step);
+    return true;
+  }
+
+  const TURN_MS = 1100;
+  const EASE_BOTH = 'cubic-bezier(0.76, 0, 0.24, 1)';
+  const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  let turnMoves = [];
+  let turnTimer = 0;
+
+  // 제자리에 뚫린 창 안에서만 글자가 보이도록 옮긴 만큼 잘라 낸다
+  const rolled = shift => ({
+    transform: `translateY(${shift}%)`,
+    clipPath: `inset(${-32 - shift}% -10% ${shift - 32}% -10%)`
+  });
+
+  function endTurn() {
+    clearTimeout(turnTimer);
+    turnMoves.forEach(move => move.cancel());
+    turnMoves = [];
+    stopBurn();
+    stagePanels.forEach(p => p.classList.remove('leaving'));
+  }
+
+  // dir이 1이면 아래에서 올라오고, -1이면 위에서 내려온다
+  function turnProject(from, to, dir) {
+    const move = (el, frames, start, end, easing) => {
+      turnMoves.push(el.animate(frames, {
+        delay: TURN_MS * start, duration: TURN_MS * (end - start), easing, fill: 'both'
+      }));
+    };
+    const all = (panel, selector) => [...panel.querySelectorAll(selector)];
+    from.classList.add('leaving');
+
+    all(from, '.stage-count, .stage-title').forEach((el, i) =>
+      move(el, [rolled(0), rolled(dir * -140)], i * 0.04, 0.42 + i * 0.04, EASE_BOTH));
+    all(to, '.stage-count, .stage-title').forEach((el, i) =>
+      move(el, [rolled(dir * 140), rolled(0)], 0.36 + i * 0.05, 0.88 + i * 0.05, EASE_OUT));
+    all(from, '.stage-desc, .stage-actions').forEach(el =>
+      move(el, [{ opacity: 1 }, { opacity: 0 }], 0, 0.22, 'linear'));
+    all(to, '.stage-desc, .stage-actions').forEach((el, i) =>
+      move(el, [{ opacity: 0, transform: `translateY(${dir * 24}px)` }, { opacity: 1, transform: 'none' }], 0.48 + i * 0.08, 0.92 + i * 0.08, EASE_OUT));
+
+    const oldBoard = from.querySelector('.artboard');
+    const newBoard = to.querySelector('.artboard');
+    if (!burnThrough(oldBoard, newBoard)) {
+      move(oldBoard, [{ opacity: 1 }, { opacity: 0 }], 0, 0.6, 'linear');
+      move(newBoard, [{ opacity: 0 }, { opacity: 1 }], 0.3, 1, 'linear');
+    }
+    turnTimer = setTimeout(endTurn, BURN_MS + 20);
+  }
+
+  function setStage(idx, jump = false) {
+    const from = activeStage;
     activeStage = (idx + stageTabs.length) % stageTabs.length;
     stageTabs.forEach((t, i) => {
       t.classList.toggle('active', i === activeStage);
       t.style.setProperty('--step-fill', i === activeStage ? 1 : 0);
     });
-    stagePanels.forEach((p, i) => p.classList.toggle('active', i === activeStage));
     const overall = (activeStage + 1) / stageTabs.length;
     tensionLine.style.transform = `scaleX(${currentSlide === WORK_SLIDE ? overall : 0})`;
+
+    const animated = !jump && currentSlide === WORK_SLIDE && !strengthStill.matches;
+    if (animated && activeStage === from) return;
+    endTurn();
+    stagePanels.forEach((p, i) => p.classList.toggle('active', i === activeStage));
+    if (animated) turnProject(stagePanels[from], stagePanels[activeStage], idx < from ? -1 : 1);
   }
 
   function stepDeck(dir) {
     if (currentSlide === WORK_SLIDE) {
       if (dir > 0 && activeStage < stageTabs.length - 1) {
-        stageGridEl.classList.remove('dir-up');
         setStage(activeStage + 1);
         return 'project';
       }
       if (dir < 0 && activeStage > 0) {
-        stageGridEl.classList.add('dir-up');
         setStage(activeStage - 1);
         return 'project';
       }
@@ -2908,7 +3086,7 @@
     if (wheelLocked) return;
     wheelLocked = true;
     const moved = stepDeck(e.deltaY > 0 ? 1 : -1);
-    setTimeout(() => { wheelLocked = false; }, moved === 'none' ? 180 : 950);
+    setTimeout(() => { wheelLocked = false; }, moved === 'none' ? 180 : moved === 'project' ? BURN_MS : 950);
   }, { passive: false });
 
   window.addEventListener('keydown', e => {
@@ -2977,6 +3155,7 @@
   function renderView(name, slideIdx) {
     const target = views[name] ? name : 'home';
     currentView = target;
+    endTurn();
     Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === target));
     const isHome = target === 'home';
     document.body.classList.toggle('deck-mode', isHome);
@@ -2995,7 +3174,7 @@
     } else {
       window.scrollTo({ top: 0 });
       const idx = { grep: 0, keymanage: 1 };
-      if (target in idx) setStage(idx[target], 0);
+      if (target in idx) setStage(idx[target], true);
     }
     syncDockVisibility();
     if (target === 'grep') updateGrepScrollMole(false);
@@ -3236,7 +3415,7 @@
     if (h === '#case-keymanage') renderView('keymanage');
     else if (h === '#case-grep') renderView('grep');
     else {
-      if (typeof e.state?.stage === 'number') setStage(e.state.stage);
+      if (typeof e.state?.stage === 'number') setStage(e.state.stage, true);
       renderView('home', slideFromHash(h));
     }
   });

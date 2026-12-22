@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>박기석 — iOS Developer</title>
+<title>박기석 | Software Engineer</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/uncut-sans@5.2.5/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/uncut-sans@5.2.5/500.css" rel="stylesheet">
@@ -272,7 +272,7 @@
     will-change: transform, opacity, clip-path;
   }
 
-  .mega-slot.slot-b { position: absolute; inset: 0.06em 0 auto 0; }
+  .mega-slot + .mega-slot { position: absolute; inset: 0.06em 0 auto 0; }
 
   .hero-mega-wrap.animating .mega-slot {
     transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1),
@@ -2105,21 +2105,21 @@
             <div class="hero-shell">
               <div style="height:1px;"></div>
 
-              <h1 class="hero-mega-wrap anim-roll-up" id="heroMega">
+              <h1 class="hero-mega-wrap anim-roll-up" id="heroMega" aria-label="Software, Mobile, iOS Engineer">
                 <span class="mega-line">
-                  <span class="mega-slot slot-a is-in">iOS</span>
-                  <span class="mega-slot slot-b is-wait">SOFTWARE</span>
+                  <span class="mega-slot is-in">SOFTWARE</span>
+                  <span class="mega-slot is-wait">MOBILE</span>
+                  <span class="mega-slot is-wait">iOS</span>
                 </span>
                 <span class="mega-line mega-line-2">
-                  <span class="mega-slot slot-a is-in">DEVELOPER</span>
-                  <span class="mega-slot slot-b is-wait">ENGINEER</span>
+                  <span class="mega-slot is-in">ENGINEER</span>
                 </span>
               </h1>
 
               <div class="hero-foot">
                 <div class="hero-id">
                   <strong>박기석</strong>
-                  iOS Developer / Software Engineer
+                  Software / Mobile / iOS Engineer
                 </div>
                 <button class="hero-scroll-btn" onclick="goHomeSlide(1)">02 WORK ↓</button>
               </div>
@@ -2681,33 +2681,36 @@
   </div>
 
 <script>
-  // 0. Hero Title Alternating Multi-Animation (4.2s)
+  // 0. Hero Title Rotating Words (3.2s)
   const heroMega = document.getElementById('heroMega');
   if (heroMega) {
     const ANIM_MODES = ['anim-roll-up', 'anim-slide-x', 'anim-wipe', 'anim-roll-down'];
-    const slotsA = heroMega.querySelectorAll('.slot-a');
-    const slotsB = heroMega.querySelectorAll('.slot-b');
-    let showingA = true;
+    const WORD_MS = 3200;
+    const words = heroMega.querySelectorAll('.mega-line:first-child .mega-slot');
+    let wordIdx = 0;
     let modeIdx = 0;
 
     setInterval(() => {
       if (currentSlide !== 0 || !isDeckActive()) return;
-      const outgoing = showingA ? slotsA : slotsB;
-      const incoming = showingA ? slotsB : slotsA;
+      const outgoing = words[wordIdx];
+      wordIdx = (wordIdx + 1) % words.length;
+      const incoming = words[wordIdx];
 
+      // 다음 단어를 대기 위치에 두고 나머지는 숨긴 뒤 전환을 시작한다
       heroMega.classList.remove('animating', ...ANIM_MODES);
       heroMega.classList.add(ANIM_MODES[modeIdx]);
-      incoming.forEach(el => { el.classList.remove('is-in', 'is-out'); el.classList.add('is-wait'); });
-      outgoing.forEach(el => { el.classList.remove('is-wait', 'is-out'); el.classList.add('is-in'); });
+      words.forEach(el => {
+        el.classList.remove('is-in', 'is-out', 'is-wait');
+        el.classList.add(el === outgoing ? 'is-in' : 'is-wait');
+      });
       void heroMega.offsetWidth;
 
       heroMega.classList.add('animating');
-      outgoing.forEach(el => { el.classList.remove('is-in'); el.classList.add('is-out'); });
-      incoming.forEach(el => { el.classList.remove('is-wait'); el.classList.add('is-in'); });
+      outgoing.classList.replace('is-in', 'is-out');
+      incoming.classList.replace('is-wait', 'is-in');
 
-      showingA = !showingA;
       modeIdx = (modeIdx + 1) % ANIM_MODES.length;
-    }, 4200);
+    }, WORD_MS);
   }
 
   // 1. Deck & Context-Aware Dock

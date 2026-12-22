@@ -2344,8 +2344,8 @@
         <button class="cs-toc-link is-sub" type="button" data-toc-target="km-case-1">- 기기 간 키 불일치</button>
         <button class="cs-toc-link is-sub" type="button" data-toc-target="km-case-2">- 동시 수정 유실</button>
         <button class="cs-toc-link is-sub" type="button" data-toc-target="km-case-3">- 평문 헤더 변조</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="km-case-4">- 파일 손상과 키 잔류</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="km-case-5">- KMP 이전과 경계 테스트</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="km-case-4">- 변경 중 작업 취소</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="km-case-5">- 플랫폼 기능 분리</button>
         <button class="cs-toc-link" type="button" data-toc-target="km-sec-result">성과</button>
         <button class="cs-toc-link" type="button" data-toc-target="km-sec-learn">회고</button>
       </div>
@@ -2460,25 +2460,25 @@
             <details id="km-case-4" class="cs-case-item">
               <summary class="cs-case-summary">
                 <span class="cs-case-num">04</span>
-                <span class="cs-case-title">저장 중단 시 파일 손상과 메모리 키 잔류</span>
+                <span class="cs-case-title">비밀번호 변경 중 화면 종료로 인한 작업 취소</span>
                 <span class="cs-case-caret" aria-hidden="true">+</span>
               </summary>
               <div class="cs-case-body">
-                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">저장 도중 프로세스가 꺼지면 볼트 파일이 손상될 수 있었습니다. 마스터 비밀번호를 바꾸는 중에 끊기면 계정과 볼트가 어긋나고, 사용이 끝난 키는 메모리에 남았습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">임시 파일에 다 쓴 뒤 원본과 한 번에 바꿔 끼웁니다. 비밀번호를 바꿀 때는 새 볼트를 먼저 저장하고 계정 파일을 교체합니다. 다 쓴 키는 메모리를 0으로 덮습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">저장이 중간에 끊겨도 이전 볼트가 남습니다. 다만 웹 브라우저에서는 문자열을 메모리에서 지울 수 없어, 키 잔류를 줄이는 데 그쳤습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">화면이 닫히면 그 화면이 시작한 비동기 작업도 취소됩니다. 서버가 비밀번호를 바꾼 직후에 취소되면, 기기에는 옛 정보가 남아 서버와 어긋날 수 있었습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">서버 요청부터 기기 반영까지를 코루틴의 NonCancellable로 묶어, 화면이 닫혀도 끝까지 실행합니다. 요청을 보내기 전에는 바뀐 것이 없어 취소를 허용했습니다. 그사이 생긴 다른 저장은 변경이 끝난 뒤 새 토큰으로 보냅니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">서버가 비밀번호를 바꾼 뒤 작업을 취소해도, 새 정보가 기기에 반영되는 것을 테스트로 확인했습니다.</p></div>
               </div>
             </details>
             <details id="km-case-5" class="cs-case-item">
               <summary class="cs-case-summary">
                 <span class="cs-case-num">05</span>
-                <span class="cs-case-title">공유 코어 이전 후 웹 테스트 누락</span>
+                <span class="cs-case-title">공유 코어의 플랫폼 기능 의존</span>
                 <span class="cs-case-caret" aria-hidden="true">+</span>
               </summary>
               <div class="cs-case-body">
-                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">플랫폼마다 흩어진 로직을 Kotlin Multiplatform 공유 코어로 옮기자, 웹에 있던 테스트 일부가 따라오지 않았습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">옮기기 전후의 테스트를 대조해 빠진 영역 3개를 찾았습니다. 오프라인 표시 유지와 파일 선택 처리는 공유 코어 테스트로, 대화상자의 포커스 이동은 웹 화면 테스트로 채웠습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">구현을 일부러 깨뜨려, 새로 넣은 테스트 4개가 그 결함을 잡는지 확인했습니다. 실제 브라우저에서 Tab 키로 옮겨 다니는 것까지는 보지 않았습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">저장소, 생체 인증, 서버 통신은 플랫폼마다 구현이 다릅니다. 공유 코어가 이 기능을 직접 부르면 코어가 특정 플랫폼에 묶입니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">코어에는 필요한 기능을 인터페이스로만 두고, 구현체는 앱을 조립하는 곳에서 넣습니다. 생체 인증에 쓰는 키는 Android가 Keystore에, iOS가 Keychain에 보관합니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">코어의 공통 코드에서 플랫폼 API를 가져다 쓰는 파일은 0개입니다. 테스트는 가짜 구현체를 넣어 기기 없이 실행합니다.</p></div>
               </div>
             </details>
           </div>

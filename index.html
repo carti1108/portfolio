@@ -2483,24 +2483,7 @@
               <div class="cs-case-body">
                 <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">저장소, 생체 인증, 서버 통신은 플랫폼마다 구현이 다릅니다. 공유 코어가 이 기능을 직접 부르면 코어가 특정 플랫폼에 묶입니다.</p></div>
                 <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">코어에는 필요한 기능을 인터페이스로만 두고, 구현체는 앱을 조립하는 곳에서 넣습니다. 생체 인증에 쓰는 키는 Android가 Keystore에, iOS가 Keychain에 보관합니다.</p></div>
-                <figure class="cs-fig">
-                  <div class="fig-shots">
-                    <div>
-                      <div class="fig-tag">상황 고르기</div>
-                      <img src="assets/km-example-list.webp" width="600" height="956" loading="lazy" alt="잠금 해제 Example 앱의 상황 목록">
-                    </div>
-                    <div>
-                      <div class="fig-tag">틀린 비밀번호</div>
-                      <img src="assets/km-example-wrong.webp" width="600" height="956" loading="lazy" alt="마스터 비밀번호가 올바르지 않다는 안내가 뜬 잠금 해제 화면">
-                    </div>
-                    <div>
-                      <div class="fig-tag">서버 볼트가 되돌아감</div>
-                      <img src="assets/km-example-rollback.webp" width="600" height="956" loading="lazy" alt="서버 볼트가 이전 상태로 돌아갔다는 경고 창">
-                    </div>
-                  </div>
-                  <figcaption class="fig-note">잠금 해제 화면만 띄우는 Android Example 앱. 서버와 세션은 가짜 구현체</figcaption>
-                </figure>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">코어의 공통 코드에서 플랫폼 API를 가져다 쓰는 파일은 0개입니다. 테스트는 가짜 구현체를 넣어 기기 없이 실행합니다. 기능별 Example 앱에서는 서버 없이 52가지 상황을 골라 화면을 확인합니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">코어의 공통 코드에서 플랫폼 API를 가져다 쓰는 파일은 0개입니다. 테스트는 가짜 구현체를 넣어 기기 없이 실행합니다.</p></div>
               </div>
             </details>
           </div>
@@ -2625,7 +2608,24 @@
                     </div>
                   </div>
                 </figure>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">통신 코드에 의존하는 파일이 18개에서 0개가 됐습니다. 명령 테스트에서 서버 응답 JSON을 적는 대신 결과값만 정하면 되어, 테스트를 쓰기 쉬워졌습니다.</p></div>
+                <figure class="cs-fig">
+                  <div class="fig-shots">
+                    <div>
+                      <div class="fig-tag">상황 고르기</div>
+                      <img src="assets/grep-example-list.webp" width="600" height="956" loading="lazy" alt="터미널 Example 앱의 상황 목록">
+                    </div>
+                    <div>
+                      <div class="fig-tag">검색 결과 없음</div>
+                      <img src="assets/grep-example-empty.webp" width="600" height="956" loading="lazy" alt="검색 결과가 0건이라 최근 저장한 자료 2건을 안내하는 터미널 화면">
+                    </div>
+                    <div>
+                      <div class="fig-tag">클립보드 거부</div>
+                      <img src="assets/grep-example-denied.webp" width="600" height="956" loading="lazy" alt="클립보드 접근이 거부되어 직접 복사할 글을 보여 주는 터미널 화면">
+                    </div>
+                  </div>
+                  <figcaption class="fig-note">터미널 화면만 띄우는 iOS Example 앱. 서버 대신 가짜 구현체를 연결</figcaption>
+                </figure>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">통신 코드에 의존하는 파일이 18개에서 0개가 됐습니다. 명령 테스트에서 서버 응답 JSON을 적는 대신 결과값만 정하면 되어, 테스트를 쓰기 쉬워졌습니다. 터미널 화면만 띄우는 Example 앱에서는 서버 없이 27가지 상황을 골라 화면을 확인합니다.</p></div>
               </div>
             </details>
             <details id="grep-case-2" class="cs-case-item">

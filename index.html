@@ -2535,10 +2535,11 @@
         <button class="cs-toc-link" type="button" data-toc-target="grep-sec-background">배경</button>
         <button class="cs-toc-link" type="button" data-toc-target="grep-sec-work">핵심 작업</button>
         <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-1">- 서버 통신 의존 분리</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-2">- 저장 순서와 Task 수명</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-3">- iOS 백그라운드 업로드</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-4">- 플랫폼 간 명령 해석</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-5">- 의미 검색 오탐 제어</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-2">- 피처 모듈화와 Example 앱</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-3">- 저장 순서와 Task 수명</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-4">- iOS 백그라운드 업로드</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-5">- 플랫폼 간 명령 해석</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-6">- 의미 검색 오탐 제어</button>
         <button class="cs-toc-link" type="button" data-toc-target="grep-sec-result">성과</button>
         <button class="cs-toc-link" type="button" data-toc-target="grep-sec-learn">회고</button>
       </div>
@@ -2608,6 +2609,18 @@
                     </div>
                   </div>
                 </figure>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">통신 코드에 의존하는 파일이 18개에서 0개가 됐습니다. 명령 테스트에서 서버 응답 JSON을 적는 대신 결과값만 정하면 되어, 테스트를 쓰기 쉬워졌습니다.</p></div>
+              </div>
+            </details>
+            <details id="grep-case-2" class="cs-case-item">
+              <summary class="cs-case-summary">
+                <span class="cs-case-num">02</span>
+                <span class="cs-case-title">화면 확인에 필요한 앱 전체 실행</span>
+                <span class="cs-case-caret" aria-hidden="true">+</span>
+              </summary>
+              <div class="cs-case-body">
+                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">화면 하나를 확인할 때도 앱 전체를 빌드하고 로그인해야 합니다. 클립보드 거부나 로그인 만료 같은 화면은 그 상황을 직접 만들어야 볼 수 있습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">피처별로 모듈을 나누고, 피처마다 UI, Adapter, Example 타겟을 뒀습니다. UI는 받은 값을 그리기만 하고, Adapter가 코어의 상태를 UI에 전합니다. Example은 피처 하나만 띄우는 앱으로, 서버 대신 가짜 구현체를 연결합니다.</p></div>
                 <figure class="cs-fig">
                   <div class="fig-shots">
                     <div>
@@ -2625,12 +2638,12 @@
                   </div>
                   <figcaption class="fig-note">터미널 화면만 띄우는 iOS Example 앱. 서버 대신 가짜 구현체를 연결</figcaption>
                 </figure>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">통신 코드에 의존하는 파일이 18개에서 0개가 됐습니다. 명령 테스트에서 서버 응답 JSON을 적는 대신 결과값만 정하면 되어, 테스트를 쓰기 쉬워졌습니다. 터미널 화면만 띄우는 Example 앱에서는 서버 없이 27가지 상황을 골라 화면을 확인합니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">앱 전체를 띄우지 않고 피처의 Example 타겟만 빌드해 화면을 확인합니다. 터미널은 로그인과 서버 없이 27가지 상황을 목록에서 골라 볼 수 있습니다. 대신 화면이 바뀌면 상황 목록도 함께 고쳐야 합니다.</p></div>
               </div>
             </details>
-            <details id="grep-case-2" class="cs-case-item">
+            <details id="grep-case-3" class="cs-case-item">
               <summary class="cs-case-summary">
-                <span class="cs-case-num">02</span>
+                <span class="cs-case-num">03</span>
                 <span class="cs-case-title">비동기 전환 시 저장 순서 역전 방지</span>
                 <span class="cs-case-caret" aria-hidden="true">+</span>
               </summary>
@@ -2640,9 +2653,9 @@
                 <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">쓰기는 보낸 순서대로 하나씩 처리되고, 화면을 나가도 끝까지 진행됩니다. 대신 쓰기 순서를 코드에서 직접 관리해야 합니다.</p></div>
               </div>
             </details>
-            <details id="grep-case-3" class="cs-case-item">
+            <details id="grep-case-4" class="cs-case-item">
               <summary class="cs-case-summary">
-                <span class="cs-case-num">03</span>
+                <span class="cs-case-num">04</span>
                 <span class="cs-case-title">iOS 공유 시트 종료 시 업로드 중단</span>
                 <span class="cs-case-caret" aria-hidden="true">+</span>
               </summary>
@@ -2652,9 +2665,9 @@
                 <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">시트를 닫아도 업로드가 이어집니다. 백그라운드 URLSession은 async/await를 지원하지 않아 델리게이트 연결 코드를 직접 관리해야 합니다.</p></div>
               </div>
             </details>
-            <details id="grep-case-4" class="cs-case-item">
+            <details id="grep-case-5" class="cs-case-item">
               <summary class="cs-case-summary">
-                <span class="cs-case-num">04</span>
+                <span class="cs-case-num">05</span>
                 <span class="cs-case-title">플랫폼 간 명령 해석 불일치</span>
                 <span class="cs-case-caret" aria-hidden="true">+</span>
               </summary>
@@ -2664,9 +2677,9 @@
                 <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">다섯 플랫폼이 같은 코드로 명령을 읽어 해석이 갈리지 않습니다. 대신 Wasm 빌드를 따로 관리해야 합니다.</p></div>
               </div>
             </details>
-            <details id="grep-case-5" class="cs-case-item">
+            <details id="grep-case-6" class="cs-case-item">
               <summary class="cs-case-summary">
-                <span class="cs-case-num">05</span>
+                <span class="cs-case-num">06</span>
                 <span class="cs-case-title">의미 검색의 무관한 결과 노출</span>
                 <span class="cs-case-caret" aria-hidden="true">+</span>
               </summary>
@@ -3469,11 +3482,27 @@
     const floatOpen = document.getElementById('kmFloatOpen');
     if (!passEl || !toggleBtn || !copyBtn || !genBtn) return;
 
-    // 목차가 옆에 붙는 데스크톱 폭에서는 펼친 채로, 좁은 화면에서는 본문을 가리지 않게 접은 채로 시작
-    const startsOpen = window.matchMedia('(min-width: 1200px)').matches;
-    floatWrap?.classList.toggle('is-collapsed', !startsOpen);
-    floatClose?.addEventListener('click', () => floatWrap?.classList.add('is-collapsed'));
-    floatOpen?.addEventListener('click', () => floatWrap?.classList.remove('is-collapsed'));
+    // 펼친 카드가 본문을 덮는 화면에서만 접어 둔다. 직접 열고 닫거나 옮긴 뒤에는 그 상태를 따른다
+    const FLOAT_GAP = 16;
+    const floatContent = document.querySelector('#view-keymanage .cs-case-list');
+    let floatTouched = false;
+    const setFloatByUser = collapsed => {
+      floatTouched = true;
+      floatWrap?.classList.toggle('is-collapsed', collapsed);
+    };
+    const fitFloat = () => {
+      if (!floatWrap || floatTouched || floatWrap.dataset.dragged === '1' || !floatContent.offsetWidth) return;
+      floatWrap.classList.remove('is-collapsed');
+      const covers = floatWrap.getBoundingClientRect().left < floatContent.getBoundingClientRect().right + FLOAT_GAP;
+      floatWrap.classList.toggle('is-collapsed', covers);
+    };
+    floatWrap?.classList.add('is-collapsed');
+    if (floatWrap && floatContent) {
+      new ResizeObserver(fitFloat).observe(floatContent);
+      window.addEventListener('resize', fitFloat);
+    }
+    floatClose?.addEventListener('click', () => setFloatByUser(true));
+    floatOpen?.addEventListener('click', () => setFloatByUser(false));
 
     // Draggable floating vault card via header handle
     const dragHead = floatWrap?.querySelector('.km-demo-head');

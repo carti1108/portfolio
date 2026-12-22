@@ -2222,9 +2222,6 @@
                   <p class="about-body">
                     프로젝트 수명은 코드 양보다 역할 분리, 의존성 방향, 테스트 가능한 구조에 의해 결정된다고 생각합니다. 구현체가 아닌 인터페이스 의존 설계를 고민하며 변화에 유연한 아키텍처로 이어 갑니다.
                   </p>
-                  <p class="about-body">
-                    개발 영역과 언어의 경계에 머물지 않고 문제 근본을 파헤치는 개발자로 일합니다.
-                  </p>
                 </div>
                 <div class="about-meta-table">
                   <div class="reach-row">
@@ -2430,7 +2427,7 @@
         <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-2">- iOS 백그라운드 업로드</button>
         <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-3">- 저장 순서와 Task 수명</button>
         <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-4">- 의미 검색 오탐 제어</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-5">- 동시 저장 번호 충돌</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-5">- 서버 통신 의존 분리</button>
         <button class="cs-toc-link" type="button" data-toc-target="grep-sec-result">성과</button>
         <button class="cs-toc-link" type="button" data-toc-target="grep-sec-learn">회고</button>
       </div>
@@ -2523,13 +2520,13 @@
             <details id="grep-case-5" class="cs-case-item">
               <summary class="cs-case-summary">
                 <span class="cs-case-num">05</span>
-                <span class="cs-case-title">동시 저장 시 자료 번호 중복</span>
+                <span class="cs-case-title">Interactor의 서버 통신 의존</span>
                 <span class="cs-case-caret" aria-hidden="true">+</span>
               </summary>
               <div class="cs-case-body">
-                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">같은 사용자가 여러 기기나 탭에서 한꺼번에 저장하면 자료 번호가 겹쳤습니다. 지운 자료의 번호가 다시 쓰이기도 했습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">마지막 번호를 올리는 일과 자료 저장을 한 트랜잭션에 묶고, 처리하는 동안 다른 요청이 그 행을 건드리지 못하게 잠갔습니다. 서버 메모리의 잠금은 서버가 여러 대로 늘면 통하지 않아 데이터베이스에 맡겼습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">동시에 저장해도 번호가 겹치지 않고, 지운 번호도 다시 쓰이지 않습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">화면 동작을 처리하는 Interactor와 터미널 명령이 서버 API 코드를 직접 불렀습니다. 파일 18개가 통신 코드에 의존해, 통신 방식을 바꾸면 동작 로직도 함께 고쳐야 했습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">Domain에 Repository 인터페이스를 두고 의존 방향을 뒤집었습니다. Interactor와 명령은 인터페이스만 알고, 구현체는 앱을 조립하는 곳에서 만들어 넣습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">통신 코드에 의존하는 파일이 18개에서 0개가 됐습니다. 명령 테스트에서 서버 응답 JSON을 적는 대신 결과값만 정하면 되어, 테스트를 쓰기 쉬워졌습니다.</p></div>
               </div>
             </details>
           </div>

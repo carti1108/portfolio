@@ -354,7 +354,7 @@
   .strength-line {
     max-width: 22.5em;
     margin: 0 auto;
-    font-size: clamp(25px, min(3.3vw, 6vh), 62px);
+    font-size: clamp(23px, min(2.95vw, 5.2vh), 56px);
     font-weight: 400;
     line-height: 1.42;
     letter-spacing: -0.04em;
@@ -877,6 +877,8 @@
   .fig-tag { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 12px; }
   .fig-tag.is-after { color: var(--fig-accent); }
   .fig-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .fig-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .fig-shots img { display: block; width: 100%; height: auto; aspect-ratio: 27 / 43; object-fit: cover; object-position: top; border-radius: 8px; }
   .fig-node {
     padding: 10px 12px;
     border: 1px solid var(--line);
@@ -929,6 +931,9 @@
   @media (max-width: 640px) {
     .cs-fig { margin-left: 0; padding: 16px 12px; }
     .fig-two { grid-template-columns: 1fr; }
+    .fig-shots { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fig-shots > :first-child { grid-column: 1 / -1; }
+    .fig-shots > :first-child img { aspect-ratio: 3 / 2; }
   }
 
   /* 상세의 라벨과 버튼은 읽는 화면에 맞춰 공통 크기보다 크게 쓴다 */
@@ -2193,7 +2198,7 @@
         <!-- STRENGTHS -->
         <section class="deck-slide" data-slide="1">
           <div class="wrap slide-anim">
-            <h2 class="strength-line">무엇을 만들지 정책으로 정한 뒤 구현하고, AI로 속도를 내면서도 처음 세운 목표에서 벗어나지 않습니다.<br> 명확한 관심사 분리와 추상화를 중요시하며,<br> 웹과 데스크톱, 모바일을 아우르는 서비스를 만들었습니다.</h2>
+            <h2 class="strength-line">무엇을 만들지 정책으로 정한 뒤 구현하고, AI로 속도를 내면서도 처음 세운 목표에서 벗어나지 않습니다.<br> 유지보수와 확장이 쉬운 구조를 중요하게 생각하며,<br> 관심사를 나누고 추상화한 모듈을 조합해,<br> 웹과 데스크톱, 모바일을 아우르는 서비스를 만들었습니다.</h2>
           </div>
           <div class="strength-gauge" aria-hidden="true"><i></i></div>
         </section>
@@ -2478,7 +2483,24 @@
               <div class="cs-case-body">
                 <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">저장소, 생체 인증, 서버 통신은 플랫폼마다 구현이 다릅니다. 공유 코어가 이 기능을 직접 부르면 코어가 특정 플랫폼에 묶입니다.</p></div>
                 <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">코어에는 필요한 기능을 인터페이스로만 두고, 구현체는 앱을 조립하는 곳에서 넣습니다. 생체 인증에 쓰는 키는 Android가 Keystore에, iOS가 Keychain에 보관합니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">코어의 공통 코드에서 플랫폼 API를 가져다 쓰는 파일은 0개입니다. 테스트는 가짜 구현체를 넣어 기기 없이 실행합니다.</p></div>
+                <figure class="cs-fig">
+                  <div class="fig-shots">
+                    <div>
+                      <div class="fig-tag">상황 고르기</div>
+                      <img src="assets/km-example-list.webp" width="600" height="956" loading="lazy" alt="잠금 해제 Example 앱의 상황 목록">
+                    </div>
+                    <div>
+                      <div class="fig-tag">틀린 비밀번호</div>
+                      <img src="assets/km-example-wrong.webp" width="600" height="956" loading="lazy" alt="마스터 비밀번호가 올바르지 않다는 안내가 뜬 잠금 해제 화면">
+                    </div>
+                    <div>
+                      <div class="fig-tag">서버 볼트가 되돌아감</div>
+                      <img src="assets/km-example-rollback.webp" width="600" height="956" loading="lazy" alt="서버 볼트가 이전 상태로 돌아갔다는 경고 창">
+                    </div>
+                  </div>
+                  <figcaption class="fig-note">잠금 해제 화면만 띄우는 Android Example 앱. 서버와 세션은 가짜 구현체</figcaption>
+                </figure>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">코어의 공통 코드에서 플랫폼 API를 가져다 쓰는 파일은 0개입니다. 테스트는 가짜 구현체를 넣어 기기 없이 실행합니다. 기능별 Example 앱에서는 서버 없이 52가지 상황을 골라 화면을 확인합니다.</p></div>
               </div>
             </details>
           </div>
@@ -2529,11 +2551,11 @@
         <button class="cs-toc-link active" type="button" data-toc-target="grep-sec-overview">개요</button>
         <button class="cs-toc-link" type="button" data-toc-target="grep-sec-background">배경</button>
         <button class="cs-toc-link" type="button" data-toc-target="grep-sec-work">핵심 작업</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-1">- 플랫폼 간 명령 해석</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-2">- iOS 백그라운드 업로드</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-3">- 저장 순서와 Task 수명</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-4">- 의미 검색 오탐 제어</button>
-        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-5">- 서버 통신 의존 분리</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-1">- 서버 통신 의존 분리</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-2">- 저장 순서와 Task 수명</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-3">- iOS 백그라운드 업로드</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-4">- 플랫폼 간 명령 해석</button>
+        <button class="cs-toc-link is-sub" type="button" data-toc-target="grep-case-5">- 의미 검색 오탐 제어</button>
         <button class="cs-toc-link" type="button" data-toc-target="grep-sec-result">성과</button>
         <button class="cs-toc-link" type="button" data-toc-target="grep-sec-learn">회고</button>
       </div>
@@ -2578,69 +2600,6 @@
             <details id="grep-case-1" class="cs-case-item" open>
               <summary class="cs-case-summary">
                 <span class="cs-case-num">01</span>
-                <span class="cs-case-title">플랫폼 간 명령 해석 불일치</span>
-                <span class="cs-case-caret" aria-hidden="true">+</span>
-              </summary>
-              <div class="cs-case-body">
-                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">검색어, 기간, 오타가 한 줄에 섞이면 해석이 흔들렸습니다. 삭제 확인을 기다리는 중에 다른 명령이 들어오면 이전 대기 상태가 남아 오동작했습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">명령 해석과 상태 전이를 Swift 코어 하나에 모으고, 웹에는 브라우저에서 실행되는 바이너리 형식인 Wasm으로 빌드해 넣었습니다. 플랫폼마다 따로 만들면 해석 차이도 그만큼 늘어납니다. 확인을 기다리는 중에 새 명령이 오면 이전 대기를 취소합니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">다섯 플랫폼이 같은 코드로 명령을 읽어 해석이 갈리지 않습니다. 대신 Wasm 빌드를 따로 관리해야 합니다.</p></div>
-              </div>
-            </details>
-            <details id="grep-case-2" class="cs-case-item">
-              <summary class="cs-case-summary">
-                <span class="cs-case-num">02</span>
-                <span class="cs-case-title">iOS 공유 시트 종료 시 업로드 중단</span>
-                <span class="cs-case-caret" aria-hidden="true">+</span>
-              </summary>
-              <div class="cs-case-body">
-                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">공유 시트에서 저장하면 업로드가 공유 확장 안에서 돌아갑니다. 시트를 닫으면 확장 프로세스도 종료되어, 큰 파일이나 느린 망에서는 저장이 끊겼습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">자료를 앱 그룹 대기열에 넣고, OS가 수명을 관리하는 백그라운드 URLSession에 업로드를 넘겼습니다. 여러 스레드에서 들어오는 콜백은 NSLock과 CheckedContinuation으로 감싸 상태가 엉키지 않게 했습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">시트를 닫아도 업로드가 이어집니다. 백그라운드 URLSession은 async/await를 지원하지 않아 델리게이트 연결 코드를 직접 관리해야 합니다.</p></div>
-              </div>
-            </details>
-            <details id="grep-case-3" class="cs-case-item">
-              <summary class="cs-case-summary">
-                <span class="cs-case-num">03</span>
-                <span class="cs-case-title">비동기 전환 시 저장 순서 역전 방지</span>
-                <span class="cs-case-caret" aria-hidden="true">+</span>
-              </summary>
-              <div class="cs-case-body">
-                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">터미널 기록 저장을 비동기로 바꾸면, 먼저 시작한 쓰기가 늦게 끝나 새 기록을 옛 기록으로 덮을 수 있습니다. 저장을 화면에 묶어 두면 화면을 나갈 때 함께 취소될 수도 있습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">앞선 쓰기가 끝나야 다음 쓰기가 시작되도록 Task를 한 줄로 이었습니다. 저장 Task는 화면 단위인 RIB의 수명에서 떼어 냈습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">쓰기는 보낸 순서대로 하나씩 처리되고, 화면을 나가도 끝까지 진행됩니다. 대신 쓰기 순서를 코드에서 직접 관리해야 합니다.</p></div>
-              </div>
-            </details>
-            <details id="grep-case-4" class="cs-case-item">
-              <summary class="cs-case-summary">
-                <span class="cs-case-num">04</span>
-                <span class="cs-case-title">의미 검색의 무관한 결과 노출</span>
-                <span class="cs-case-caret" aria-hidden="true">+</span>
-              </summary>
-              <div class="cs-case-body">
-                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">글자 검색이 0건이면 뜻이 가까운 문서를 찾는 의미 검색으로 넘어갑니다. 의미 검색은 어떤 검색어에든 가장 가까운 문서를 돌려줘, 상관없는 검색어에도 결과가 떴습니다.</p></div>
-                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">데모 자료 32건에 관련 검색어 14개와 무관 검색어 12개를 넣고 거리를 두 차례 쟀습니다. 관련은 0.209 ~ 0.329, 무관은 0.334 ~ 0.456에 모여, 거리 0.35 이하만 보여 주기로 했습니다. 1위와 4위의 차이를 보는 방식은 관련 검색어까지 걸러내 쓰지 않았습니다.</p></div>
-                <figure class="cs-fig" role="img" aria-label="검색어와 자료의 거리. 관련 검색어는 0.209에서 0.329, 무관 검색어는 0.334에서 0.456에 모였고 기준은 0.35입니다.">
-                  <div class="fig-tag">검색어와 자료의 거리. 왼쪽일수록 뜻이 가까움</div>
-                  <div class="fig-range">
-                    <div>
-                      <div class="fig-range-name"><span>관련 검색어 14개</span><span>0.209 ~ 0.329</span></div>
-                      <div class="fig-range-track"><div class="fig-range-bar is-key" style="--from:3.5%;--span:46.2%"></div></div>
-                    </div>
-                    <div>
-                      <div class="fig-range-name"><span>무관 검색어 12개</span><span>0.334 ~ 0.456</span></div>
-                      <div class="fig-range-track"><div class="fig-range-bar" style="--from:51.5%;--span:46.9%"></div></div>
-                    </div>
-                    <div class="fig-range-limit" style="--from:57.7%"><span>기준 0.35</span></div>
-                  </div>
-                  <p class="fig-note">기준선 왼쪽만 결과로 보여 줌</p>
-                </figure>
-                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">관련 검색어 14개는 모두 맞는 자료를 찾았고, 무관 검색어에 결과가 뜨는 경우는 12개에서 1개로 줄었습니다. 자료가 늘면 기준을 다시 재야 합니다.</p></div>
-              </div>
-            </details>
-            <details id="grep-case-5" class="cs-case-item">
-              <summary class="cs-case-summary">
-                <span class="cs-case-num">05</span>
                 <span class="cs-case-title">Interactor의 서버 통신 의존</span>
                 <span class="cs-case-caret" aria-hidden="true">+</span>
               </summary>
@@ -2669,6 +2628,69 @@
                 <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">통신 코드에 의존하는 파일이 18개에서 0개가 됐습니다. 명령 테스트에서 서버 응답 JSON을 적는 대신 결과값만 정하면 되어, 테스트를 쓰기 쉬워졌습니다.</p></div>
               </div>
             </details>
+            <details id="grep-case-2" class="cs-case-item">
+              <summary class="cs-case-summary">
+                <span class="cs-case-num">02</span>
+                <span class="cs-case-title">비동기 전환 시 저장 순서 역전 방지</span>
+                <span class="cs-case-caret" aria-hidden="true">+</span>
+              </summary>
+              <div class="cs-case-body">
+                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">터미널 기록 저장을 비동기로 바꾸면, 먼저 시작한 쓰기가 늦게 끝나 새 기록을 옛 기록으로 덮을 수 있습니다. 저장을 화면에 묶어 두면 화면을 나갈 때 함께 취소될 수도 있습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">앞선 쓰기가 끝나야 다음 쓰기가 시작되도록 Task를 한 줄로 이었습니다. 저장 Task는 화면 단위인 RIB의 수명에서 떼어 냈습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">쓰기는 보낸 순서대로 하나씩 처리되고, 화면을 나가도 끝까지 진행됩니다. 대신 쓰기 순서를 코드에서 직접 관리해야 합니다.</p></div>
+              </div>
+            </details>
+            <details id="grep-case-3" class="cs-case-item">
+              <summary class="cs-case-summary">
+                <span class="cs-case-num">03</span>
+                <span class="cs-case-title">iOS 공유 시트 종료 시 업로드 중단</span>
+                <span class="cs-case-caret" aria-hidden="true">+</span>
+              </summary>
+              <div class="cs-case-body">
+                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">공유 시트에서 저장하면 업로드가 공유 확장 안에서 돌아갑니다. 시트를 닫으면 확장 프로세스도 종료되어, 큰 파일이나 느린 망에서는 저장이 끊겼습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">자료를 앱 그룹 대기열에 넣고, OS가 수명을 관리하는 백그라운드 URLSession에 업로드를 넘겼습니다. 여러 스레드에서 들어오는 콜백은 NSLock과 CheckedContinuation으로 감싸 상태가 엉키지 않게 했습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">시트를 닫아도 업로드가 이어집니다. 백그라운드 URLSession은 async/await를 지원하지 않아 델리게이트 연결 코드를 직접 관리해야 합니다.</p></div>
+              </div>
+            </details>
+            <details id="grep-case-4" class="cs-case-item">
+              <summary class="cs-case-summary">
+                <span class="cs-case-num">04</span>
+                <span class="cs-case-title">플랫폼 간 명령 해석 불일치</span>
+                <span class="cs-case-caret" aria-hidden="true">+</span>
+              </summary>
+              <div class="cs-case-body">
+                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">검색어, 기간, 오타가 한 줄에 섞이면 해석이 흔들렸습니다. 삭제 확인을 기다리는 중에 다른 명령이 들어오면 이전 대기 상태가 남아 오동작했습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">명령 해석과 상태 전이를 Swift 코어 하나에 모으고, 웹에는 브라우저에서 실행되는 바이너리 형식인 Wasm으로 빌드해 넣었습니다. 플랫폼마다 따로 만들면 해석 차이도 그만큼 늘어납니다. 확인을 기다리는 중에 새 명령이 오면 이전 대기를 취소합니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">다섯 플랫폼이 같은 코드로 명령을 읽어 해석이 갈리지 않습니다. 대신 Wasm 빌드를 따로 관리해야 합니다.</p></div>
+              </div>
+            </details>
+            <details id="grep-case-5" class="cs-case-item">
+              <summary class="cs-case-summary">
+                <span class="cs-case-num">05</span>
+                <span class="cs-case-title">의미 검색의 무관한 결과 노출</span>
+                <span class="cs-case-caret" aria-hidden="true">+</span>
+              </summary>
+              <div class="cs-case-body">
+                <div class="cs-case-row"><span class="cs-case-k">문제</span><p class="cs-case-v">글자 검색이 0건이면 뜻이 가까운 문서를 찾는 의미 검색으로 넘어갑니다. 의미 검색은 어떤 검색어에든 가장 가까운 문서를 돌려줘, 상관없는 검색어에도 결과가 떴습니다.</p></div>
+                <div class="cs-case-row"><span class="cs-case-k">해결</span><p class="cs-case-v">데모 자료 32건에 관련 검색어 14개와 무관 검색어 12개를 넣고 거리를 두 차례 쟀습니다. 관련은 0.209 ~ 0.329, 무관은 0.334 ~ 0.456에 모여, 거리 0.35 이하만 보여 주기로 했습니다. 1위와 4위의 차이를 보는 방식은 관련 검색어까지 걸러내 쓰지 않았습니다.</p></div>
+                <figure class="cs-fig" role="img" aria-label="검색어와 자료의 거리. 관련 검색어는 0.209에서 0.329, 무관 검색어는 0.334에서 0.456에 모였고 기준은 0.35입니다.">
+                  <div class="fig-tag">검색어와 자료의 거리. 왼쪽일수록 뜻이 가까움</div>
+                  <div class="fig-range">
+                    <div>
+                      <div class="fig-range-name"><span>관련 검색어 14개</span><span>0.209 ~ 0.329</span></div>
+                      <div class="fig-range-track"><div class="fig-range-bar is-key" style="--from:3.5%;--span:46.2%"></div></div>
+                    </div>
+                    <div>
+                      <div class="fig-range-name"><span>무관 검색어 12개</span><span>0.334 ~ 0.456</span></div>
+                      <div class="fig-range-track"><div class="fig-range-bar" style="--from:51.5%;--span:46.9%"></div></div>
+                    </div>
+                    <div class="fig-range-limit" style="--from:57.7%"><span>기준 0.35</span></div>
+                  </div>
+                  <p class="fig-note">기준선 왼쪽만 결과로 보여 줌</p>
+                </figure>
+                <div class="cs-case-row"><span class="cs-case-k">결과</span><p class="cs-case-v">관련 검색어 14개는 모두 맞는 자료를 찾았고, 무관 검색어에 결과가 뜨는 경우는 12개에서 1개로 줄었습니다. 자료가 늘면 기준을 다시 재야 합니다.</p></div>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -2678,8 +2700,8 @@
         <div class="cs-sec-body">
           <div class="cs-metrics-3">
             <div class="cs-metric-box">
-              <div class="cs-metric-num">14 / 14</div>
-              <div class="cs-metric-label">관련 검색어로 맞는 자료를 찾은 수</div>
+              <div class="cs-metric-num">18 → 0</div>
+              <div class="cs-metric-label">서버 통신 코드에 의존하는 파일 수</div>
             </div>
             <div class="cs-metric-box">
               <div class="cs-metric-num">12 → 1</div>
